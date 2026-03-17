@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Landscape">
+<meta name="theme-color" content="#0a0a0b">
+<title>AI Landscape — From Sand to Intelligence</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%230a0a0b' width='100' height='100' rx='20'/><text y='68' x='50' text-anchor='middle' font-size='50'>⚡</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0a0a0b;--bg2:#111113;--bg3:#18181b;--bg4:#222226;
+--text:#e4e4e7;--text2:#a1a1aa;--text3:#71717a;
+--border:#27272a;--border2:#3f3f46;
+--accent:#22d3ee;--accent2:#06b6d4;
+--amber:#f59e0b;--green:#22c55e;--blue:#3b82f6;--purple:#a855f7;--rose:#f43f5e;--cyan:#22d3ee;--orange:#f97316;--emerald:#10b981;--indigo:#6366f1;--pink:#ec4899;--lime:#84cc16;--teal:#14b8a6;
+--radius:12px;--radius-sm:8px;--radius-lg:16px;
+--font:'Outfit',system-ui,sans-serif;
+--mono:'JetBrains Mono',monospace;
+--ease:cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:env(safe-area-inset-bottom)}
+::selection{background:var(--accent);color:var(--bg)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem 1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(34,211,238,.06),transparent 70%),radial-gradient(ellipse 60% 40% at 30% 70%,rgba(168,85,247,.04),transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid var(--border);border-radius:100px;font-size:.75rem;color:var(--text2);font-family:var(--mono);letter-spacing:.02em;margin-bottom:1.5rem;backdrop-filter:blur(8px);background:rgba(17,17,19,.6);animation:fadeIn .8s var(--ease) both}
+.hero h1{font-size:clamp(2.4rem,8vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:1rem;animation:fadeUp .8s var(--ease) .1s both}
+.hero h1 span{background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.05rem;color:var(--text2);max-width:420px;line-height:1.7;animation:fadeUp .8s var(--ease) .2s both}
+.hero-meta{display:flex;gap:1.5rem;margin-top:2rem;animation:fadeUp .8s var(--ease) .3s both}
+.hero-meta span{font-family:var(--mono);font-size:.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.08em}
+.scroll-hint{position:absolute;bottom:2rem;animation:fadeIn 1s var(--ease) 1s both}
+.scroll-hint span{display:block;width:1.5px;height:32px;background:linear-gradient(to bottom,var(--accent),transparent);margin:0 auto;animation:scrollPulse 2s ease-in-out infinite}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(10,10,11,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid var(--border);padding:.5rem 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-inner{display:flex;gap:.25rem;padding:0 1rem;min-width:max-content}
+.nav-btn{flex-shrink:0;padding:.4rem .7rem;border:none;background:transparent;color:var(--text3);font-family:var(--mono);font-size:.65rem;border-radius:6px;cursor:pointer;transition:all .2s var(--ease);white-space:nowrap;letter-spacing:.01em}
+.nav-btn:hover,.nav-btn.active{background:var(--bg3);color:var(--text)}
+.nav-btn.active{color:var(--accent);background:rgba(34,211,238,.08)}
+
+/* SECTIONS */
+.section{padding:3rem 1.25rem;border-bottom:1px solid var(--border);position:relative}
+.section-header{margin-bottom:2rem}
+.section-number{font-family:var(--mono);font-size:.65rem;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.section-number::after{content:'';flex:1;height:1px;background:var(--border)}
+.section h2{font-size:1.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:.5rem}
+.section-desc{color:var(--text2);font-size:.9rem;line-height:1.7}
+.accent-amber{color:var(--amber)}.accent-green{color:var(--green)}.accent-blue{color:var(--blue)}.accent-purple{color:var(--purple)}.accent-rose{color:var(--rose)}.accent-cyan{color:var(--cyan)}.accent-orange{color:var(--orange)}.accent-emerald{color:var(--emerald)}.accent-indigo{color:var(--indigo)}.accent-pink{color:var(--pink)}.accent-lime{color:var(--lime)}.accent-teal{color:var(--teal)}
+
+/* FLOW CONNECTOR */
+.flow{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;margin:1.5rem 0;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);font-size:.78rem;color:var(--text2);overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.flow::-webkit-scrollbar{display:none}
+.flow span{flex-shrink:0}
+.flow .arrow{color:var(--text3);font-size:.7rem}
+
+/* CARDS */
+.cards{display:grid;gap:.75rem;margin-top:1.25rem}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:border-color .2s var(--ease)}
+.card:hover{border-color:var(--border2)}
+.card-head{padding:.85rem 1rem;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;-webkit-tap-highlight-color:transparent;user-select:none}
+.card-head h3{font-size:.92rem;font-weight:600;line-height:1.3;flex:1;min-width:0}
+.card-head .tag{flex-shrink:0;font-family:var(--mono);font-size:.6rem;padding:.2rem .45rem;border-radius:4px;background:var(--bg4);color:var(--text3);letter-spacing:.04em;text-transform:uppercase;margin-top:.15rem}
+.card-head .chevron{flex-shrink:0;width:18px;height:18px;display:flex;align-items:center;justify-content:center;margin-top:.1rem;color:var(--text3);transition:transform .3s var(--ease),color .3s var(--ease);font-size:.7rem}
+.card-head .chevron svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card.open .card-head .chevron{transform:rotate(180deg);color:var(--accent)}
+.card-body{padding:0 1rem .85rem;display:none;animation:fadeIn .3s var(--ease)}
+.card.open .card-body{display:block}
+.card-body p{font-size:.82rem;color:var(--text2);line-height:1.65;margin-bottom:.6rem}
+.card-body p:last-child{margin-bottom:0}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.7rem .8rem}
+.stat-val{font-family:var(--mono);font-size:1.05rem;font-weight:600;letter-spacing:-.01em}
+.stat-label{font-size:.68rem;color:var(--text3);margin-top:.15rem;letter-spacing:.02em}
+
+/* PLAYER LIST */
+.players{margin-top:1rem}
+.player{padding:.65rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:baseline;gap:.75rem}
+.player:last-child{border-bottom:none}
+.player-name{font-size:.85rem;font-weight:500}
+.player-role{font-size:.72rem;color:var(--text3);font-family:var(--mono)}
+.player-detail{font-size:.75rem;color:var(--text2);margin-top:.15rem}
+
+/* CONCEPT BOX */
+.concept{background:var(--bg3);border-left:2px solid var(--accent);padding:.75rem 1rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:1rem 0;font-size:.82rem;color:var(--text2);line-height:1.65}
+.concept strong{color:var(--text);font-weight:600}
+.concept.amber{border-color:var(--amber)}.concept.green{border-color:var(--green)}.concept.blue{border-color:var(--blue)}.concept.purple{border-color:var(--purple)}.concept.rose{border-color:var(--rose)}.concept.cyan{border-color:var(--cyan)}.concept.orange{border-color:var(--orange)}
+
+/* CHAIN */
+.chain{position:relative;padding-left:1.5rem;margin:1.25rem 0}
+.chain::before{content:'';position:absolute;left:.35rem;top:0;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--border2),var(--border))}
+.chain-step{position:relative;padding:.5rem 0;padding-left:.75rem}
+.chain-step::before{content:'';position:absolute;left:-1.15rem;top:.85rem;width:8px;height:8px;border-radius:50%;background:var(--bg4);border:1.5px solid var(--border2)}
+.chain-step.active::before{background:var(--accent);border-color:var(--accent)}
+.chain-step h4{font-size:.82rem;font-weight:600}
+.chain-step p{font-size:.75rem;color:var(--text2);line-height:1.6;margin-top:.2rem}
+
+/* TABLE-LIKE */
+.data-row{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-bottom:1px solid rgba(39,39,42,.5);font-size:.8rem;gap:.5rem}
+.data-row:last-child{border-bottom:none}
+.data-row .label{color:var(--text2);flex-shrink:0}
+.data-row .value{font-family:var(--mono);font-weight:500;text-align:right;font-size:.78rem}
+
+/* FOOTER */
+.footer{padding:3rem 1.5rem;text-align:center;color:var(--text3);font-size:.72rem;line-height:1.8}
+.footer a{color:var(--text2);text-decoration:none}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+/* RESPONSIVE */
+@media(min-width:600px){
+.section{padding:3.5rem 2.5rem}
+.stats{grid-template-columns:repeat(3,1fr)}
+.cards{grid-template-columns:1fr 1fr}
+}
+@media(min-width:900px){
+.section{padding:4rem;max-width:860px;margin:0 auto}
+.hero{max-width:860px;margin:0 auto}
+}
+
+/* IOS SAFE AREA */
+@supports(padding:env(safe-area-inset-top)){
+.nav{padding-top:env(safe-area-inset-top)}
+.hero{padding-top:calc(2rem + env(safe-area-inset-top))}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-badge">◆ March 2026 Edition</div>
+<h1>From Sand to<br><span>Intelligence</span></h1>
+<p>The complete map of every company, process, and technology that connects a grain of sand to an AI model answering your question.</p>
+<div class="hero-meta">
+<span>18 Layers</span>
+<span>200+ Players</span>
+<span>$975B Market</span>
+</div>
+<div class="scroll-hint"><span></span></div>
+</section>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<button class="nav-btn active" data-target="s0">Sand</button>
+<button class="nav-btn" data-target="s1">Wafers</button>
+<button class="nav-btn" data-target="s2">Equipment</button>
+<button class="nav-btn" data-target="s3">EDA</button>
+<button class="nav-btn" data-target="s4">Foundries</button>
+<button class="nav-btn" data-target="s5">Packaging</button>
+<button class="nav-btn" data-target="s6">Chip Design</button>
+<button class="nav-btn" data-target="s7">Memory</button>
+<button class="nav-btn" data-target="s8">Networking</button>
+<button class="nav-btn" data-target="s9">Servers</button>
+<button class="nav-btn" data-target="s10">Power</button>
+<button class="nav-btn" data-target="s11">Hyperscalers</button>
+<button class="nav-btn" data-target="s12">Neoclouds</button>
+<button class="nav-btn" data-target="s13">Training</button>
+<button class="nav-btn" data-target="s14">Inference Eng</button>
+<button class="nav-btn" data-target="s15">Platforms</button>
+<button class="nav-btn" data-target="s16">Apps</button>
+<button class="nav-btn" data-target="s17">Users</button>
+</div>
+</nav>
+
+<!-- LAYER 0: RAW MATERIALS -->
+<section class="section" id="s0">
+<div class="section-header">
+<div class="section-number">Layer 00 · Raw Materials</div>
+<h2 class="accent-amber">Sand to Silicon</h2>
+<p class="section-desc">Every AI chip begins as quartz sand (SiO₂), the most abundant mineral on Earth. The journey from beach sand to 99.999999% pure silicon is the foundation of the entire $975B semiconductor industry.</p>
+</div>
+
+<div class="concept amber">
+<strong>Why silicon?</strong> Silicon has a band gap of ~1.12 eV — small enough that transistors can switch with tiny voltages (energy-efficient), but large enough that thermal noise at room temperature doesn't cause unwanted leakage. Its natural oxide (SiO₂) forms a perfect insulating layer. It's the 2nd most abundant element in Earth's crust. No other material matches this combination.
+</div>
+
+<div class="concept amber">
+<strong>What's a semiconductor?</strong> A material whose electrical conductivity sits between a conductor (metal) and an insulator (glass). The key: you can <em>control</em> its conductivity by applying voltage, which is what makes transistors — tiny ON/OFF switches — possible.
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>Quartz Sand Mining</h4><p>SiO₂ mined from high-purity deposits. Must be extremely low in metal impurities.</p></div>
+<div class="chain-step"><h4>Metallurgical Grade Silicon</h4><p>Sand heated to 1800°C in electric arc furnaces with carbon. Produces 98% pure silicon.</p></div>
+<div class="chain-step"><h4>Polysilicon Purification</h4><p>Chemical refining (Siemens process) to achieve 99.999999% purity — "nine nines." This is electronic-grade polysilicon.</p></div>
+<div class="chain-step"><h4>Czochralski Crystal Growth</h4><p>Polysilicon melted at 1414°C. A seed crystal dipped in and slowly pulled upward while rotating. Solidifying silicon forms a cylindrical single-crystal ingot (boule), up to 300mm diameter and 3m long.</p></div>
+<div class="chain-step active"><h4>Wafer Slicing</h4><p>Ingot sliced into thin circular wafers (~775μm thick for 300mm). Polished to atomic-level flatness. This is why wafers are round — the rotating pull creates a cylinder.</p></div>
+</div>
+
+<div class="concept amber">
+<strong>Why wafers are round, chips are not:</strong> The Czochralski process produces a cylinder (rotating pull from melt), so slices are circular. Chips are rectangular because circuits lay out on grids, rectangular dies pack efficiently for cutting, and square shapes work better on circuit boards. The waste at the wafer edges (partial dies) is an accepted cost of the physics. TSMC is researching 510×515mm square substrates — but it requires reinventing every piece of fab equipment.
+</div>
+</section>
+
+<!-- LAYER 1: WAFER SUPPLIERS -->
+<section class="section" id="s1">
+<div class="section-header">
+<div class="section-number">Layer 01 · Silicon Wafer Suppliers</div>
+<h2 class="accent-amber">The Five Wafer Kings</h2>
+<p class="section-desc">Five companies control ~85% of global 300mm silicon wafer production. Japan dominates. TSMC, Samsung, Intel, Micron — they all buy wafers from these suppliers.</p>
+</div>
+
+<div class="players">
+<div class="player"><div><div class="player-name">Shin-Etsu Chemical</div><div class="player-detail">Japan · Largest wafer maker globally</div></div><div class="player-role">~29% share</div></div>
+<div class="player"><div><div class="player-name">SUMCO</div><div class="player-detail">Japan · Pure-play wafer manufacturer</div></div><div class="player-role">~22% share</div></div>
+<div class="player"><div><div class="player-name">GlobalWafers</div><div class="player-detail">Taiwan · Acquired US-based SunEdison/MEMC. New $5B Texas plant.</div></div><div class="player-role">~15% share</div></div>
+<div class="player"><div><div class="player-name">Siltronic</div><div class="player-detail">Germany · Munich HQ, global operations</div></div><div class="player-role">~11.5% share</div></div>
+<div class="player"><div><div class="player-name">SK Siltron</div><div class="player-detail">South Korea · Part of SK Group (parent of SK Hynix)</div></div><div class="player-role">~11.4% share</div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-val accent-amber">$16B</div><div class="stat-label">Market size (2025)</div></div>
+<div class="stat"><div class="stat-val accent-amber">300mm</div><div class="stat-label">Standard wafer size</div></div>
+<div class="stat"><div class="stat-val accent-amber">85%</div><div class="stat-label">Top 5 market share</div></div>
+</div>
+
+<div class="flow"><span>Wafer suppliers</span><span class="arrow">→</span><span>Foundries (TSMC, Samsung, Intel)</span><span class="arrow">→</span><span>Memory makers (SK Hynix, Micron)</span></div>
+</section>
+
+<!-- LAYER 2: EQUIPMENT -->
+<section class="section" id="s2">
+<div class="section-header">
+<div class="section-number">Layer 02 · Equipment Makers</div>
+<h2 class="accent-green">The Machines That Build Chips</h2>
+<p class="section-desc">Before any chip exists, someone builds the machines that manufacture them. This is the most concentrated layer in the stack — a single Dutch company holds an absolute monopoly on the most critical tool.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>ASML · Netherlands</h3><span class="tag">Monopoly</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>The sole supplier of EUV lithography machines on Earth.</strong> These machines use extreme ultraviolet light (13.5nm wavelength) to print nanometer-scale circuits onto silicon. Each EUV machine costs $150-200M. The new High-NA EUV machines cost $350M+. Carl Zeiss (Germany) makes the ultra-precision lenses inside — another single-source dependency.</p>
+<p><strong>CEO:</strong> Christophe Fouquet. Without ASML, no advanced chip below 7nm can be manufactured. Period.</p>
+<div class="data-row"><span class="label">EUV machine price</span><span class="value accent-green">$150-200M</span></div>
+<div class="data-row"><span class="label">High-NA EUV price</span><span class="value accent-green">$350M+</span></div>
+<div class="data-row"><span class="label">Customers</span><span class="value">TSMC, Samsung, Intel</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Applied Materials · US</h3><span class="tag">Largest</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Largest semiconductor equipment company by revenue. Makes deposition (adding material layers), etching (removing material), and inspection tools. Essential for building up the multi-layer structure of chips.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Lam Research · US</h3><span class="tag">Etch/Dep</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Specializes in etching and deposition equipment. Critical for creating the 3D structures in modern transistors (FinFET, GAA nanosheets).</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Tokyo Electron · Japan</h3><span class="tag">Coating</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Major equipment maker for photoresist coating, developing, etching, and cleaning. Japanese semiconductor equipment companies hold 60-90% share in several equipment categories.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>KLA Corporation · US</h3><span class="tag">QC</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Makes inspection and metrology (measurement) equipment — the "quality control" machines. Detects defects on wafers at nanometer scale. Critical for yield improvement.</p></div>
+</div>
+</div>
+
+<div class="concept green">
+<strong>Key jargon:</strong> <strong>Lithography</strong> = printing circuit patterns on silicon using light. <strong>EUV</strong> = Extreme Ultraviolet, the light wavelength used for sub-7nm chips. <strong>High-NA EUV</strong> = higher Numerical Aperture (tighter focus) for 2nm and beyond. <strong>DUV</strong> = older Deep Ultraviolet, still used for less advanced chips.
+</div>
+</section>
+
+<!-- LAYER 3: EDA -->
+<section class="section" id="s3">
+<div class="section-header">
+<div class="section-number">Layer 03 · EDA & Chip Design Tools</div>
+<h2 class="accent-green">The Software That Designs Silicon</h2>
+<p class="section-desc">Before a chip is physically manufactured, it must be designed. EDA (Electronic Design Automation) software is the "Photoshop" for chip design — enormously complex tools that simulate and validate designs containing billions of transistors.</p>
+</div>
+
+<div class="players">
+<div class="player"><div><div class="player-name">Synopsys</div><div class="player-detail">US · ~$6B revenue. Market leader. AI now integrated into tools.</div></div><div class="player-role">~35% share</div></div>
+<div class="player"><div><div class="player-name">Cadence Design Systems</div><div class="player-detail">US · ~$4.5B revenue. Close second.</div></div><div class="player-role">~30% share</div></div>
+<div class="player"><div><div class="player-name">Siemens EDA</div><div class="player-detail">Germany · Formerly Mentor Graphics. Distant third.</div></div><div class="player-role">~10% share</div></div>
+</div>
+
+<div class="concept green">
+<strong>Why this matters:</strong> Every chip in existence — NVIDIA GPUs, Google TPUs, Apple silicon, AMD processors — was designed using tools from Synopsys and/or Cadence. They have a combined duopoly exceeding 65% in core EDA. Nobody builds their own design tools.
+</div>
+
+<div class="flow"><span>Chip architects (NVIDIA, AMD, Google)</span><span class="arrow">→</span><span>Use Synopsys/Cadence EDA tools</span><span class="arrow">→</span><span>Generate GDSII file</span><span class="arrow">→</span><span>Send to TSMC for fabrication</span></div>
+</section>
+
+<!-- LAYER 4: FOUNDRIES -->
+<section class="section" id="s4">
+<div class="section-header">
+<div class="section-number">Layer 04 · Foundries (Chip Fabrication)</div>
+<h2 class="accent-emerald">Where Silicon Becomes Chips</h2>
+<p class="section-desc">Foundries are the factories that manufacture chips. Most chip companies are "fabless" — they design chips but outsource fabrication. This is one of the most concentrated layers: one company makes ~90% of the world's most advanced chips.</p>
+</div>
+
+<div class="concept">
+<strong>Key jargon:</strong> <strong>Process node</strong> (3nm, 2nm) = how small the transistors are. Smaller = more transistors = faster & more efficient. <strong>Fab</strong> = fabrication facility, costs $20-40B to build. <strong>Yield</strong> = % of working chips per wafer. Higher = cheaper per chip. <strong>Fabless</strong> = designs chips but doesn't own fabs (NVIDIA, AMD, Qualcomm). <strong>IDM</strong> = Integrated Device Manufacturer, designs AND manufactures (Intel, Samsung).
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>TSMC · Taiwan</h3><span class="tag">71% share</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>The undisputed king.</strong> Makes every single NVIDIA GPU, AMD AI chip, Google TPU, Apple chip. Revenue expected to exceed $140B in 2026 (30%+ YoY growth). For the most advanced nodes (3nm and below), TSMC's share is closer to 90%.</p>
+<p><strong>3nm:</strong> Full mass production. 90%+ yield. <strong>2nm:</strong> Ramping 2025-2026, uses new GAA nanosheet transistors. <strong>CoWoS packaging capacity:</strong> 120-130K wafers/month by end 2026 (the bottleneck for AI chips).</p>
+<p><strong>US fabs (Arizona):</strong> 3 fabs under construction. First producing 4nm. Chips cost ~30% more than in Taiwan.</p>
+<p><strong>CEO:</strong> C.C. Wei.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Samsung Foundry · S. Korea</h3><span class="tag">~11% share</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>World's second-largest foundry but falling behind. 3nm yields stuck at ~50% vs. TSMC's 90%. Jumped to GAA transistors at 3nm (risky bet). Google, Qualcomm, AMD have all shifted orders to TSMC. Strength is in memory, not foundry.</p>
+<p><strong>Why yield issues:</strong> Made two leaps at once (new node + new transistor architecture). TSMC refined FinFET at 3nm, saving GAA for 2nm. Samsung's foundry also competes for internal resources with memory, mobile, and display divisions. TSMC is 100% focused on foundry.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Intel Foundry · US</h3><span class="tag">~5% share</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Trying to become a contract foundry (Intel Foundry Services). 18A process node is the make-or-break bet. Received major CHIPS Act funding. No major external AI chip customer yet. CEO Lip-Bu Tan replaced Pat Gelsinger in 2025.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>GlobalFoundries · US</h3><span class="tag">Mature</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Exited advanced node race. Focuses on 12nm+ (automotive, IoT, communications). Not relevant to frontier AI compute but important for broader semiconductor economy.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>SMIC · China</h3><span class="tag">Restricted</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>China's largest foundry. Achieved ~7nm using older DUV equipment (no EUV access due to export controls). Recently cracked 5nm for Huawei. Still generations behind TSMC for AI-grade chips.</p></div>
+</div>
+</div>
+
+<div class="concept emerald">
+<strong>FinFET vs. GAA:</strong> <strong>FinFET</strong> = fin-shaped transistor channel, used since ~14nm. The gate wraps around 3 sides of the fin. <strong>GAA (Gate-All-Around)</strong> = nanosheets where the gate wraps completely around the channel. Better electrical control, more efficient. TSMC switches to GAA at 2nm. Samsung tried at 3nm (and struggled with yields).
+</div>
+</section>
+
+<!-- LAYER 5: PACKAGING -->
+<section class="section" id="s5">
+<div class="section-header">
+<div class="section-number">Layer 05 · Advanced Packaging</div>
+<h2 class="accent-emerald">Assembling the Super-Chip</h2>
+<p class="section-desc">Modern AI chips aren't single pieces of silicon. They're assemblies of multiple dies (GPU, memory stacks) connected on a shared platform. This packaging is now THE bottleneck for AI chip supply.</p>
+</div>
+
+<div class="concept emerald">
+<strong>CoWoS (Chip-on-Wafer-on-Substrate):</strong> TSMC's 2.5D packaging. Multiple dies sit side-by-side on a <strong>silicon interposer</strong> (a thin silicon bridge with thousands of tiny connections). The interposer sits on a <strong>substrate</strong> (organic PCB-like base for power delivery and external connections). This puts the GPU die millimeters away from HBM memory stacks, enabling massive bandwidth.
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>Individual dies manufactured separately</h4><p>GPU die on 3nm/4nm process. HBM stacks from SK Hynix/Samsung/Micron.</p></div>
+<div class="chain-step"><h4>Dies bonded onto silicon interposer</h4><p>Chip-on-Wafer step. Micro-bumps connect each die to the interposer. TSVs (Through-Silicon Vias) run vertically through the interposer.</p></div>
+<div class="chain-step"><h4>Interposer bonded onto package substrate</h4><p>Wafer-on-Substrate step. C4 bumps connect interposer to the organic substrate below.</p></div>
+<div class="chain-step active"><h4>Complete package</h4><p>GPU + 6-8 HBM stacks in one package. This is what goes into a server. NVIDIA secured 70%+ of TSMC's CoWoS capacity.</p></div>
+</div>
+
+<div class="players">
+<div class="player"><div><div class="player-name">TSMC CoWoS</div><div class="player-detail">Dominant. Only viable option at AI scale.</div></div><div class="player-role">Near-monopoly</div></div>
+<div class="player"><div><div class="player-name">Intel EMIB/Foveros</div><div class="player-detail">Embedded bridges + 3D stacking. Used in Intel products.</div></div><div class="player-role">Intel only</div></div>
+<div class="player"><div><div class="player-name">ASE / Amkor</div><div class="player-detail">OSATs (Outsourced Assembly & Test). Expanding into advanced packaging.</div></div><div class="player-role">Growing</div></div>
+</div>
+</section>
+
+<!-- LAYER 6: CHIP DESIGNERS -->
+<section class="section" id="s6">
+<div class="section-header">
+<div class="section-number">Layer 06 · Chip Designers</div>
+<h2 class="accent-blue">The Brains of AI</h2>
+<p class="section-desc">These companies design the processors that actually compute AI workloads. NVIDIA's dominance here is the most visible concentration in the entire stack.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>NVIDIA · US</h3><span class="tag">85-92% share</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>The 800-pound gorilla.</strong> Fabless — designs GPUs, TSMC manufactures them. Market cap exceeds $4.5 trillion. Revenue ~$216B in FY2026 (65% YoY growth). Controls the full stack: chip design + networking (InfiniBand) + software (CUDA) + cloud (DGX Cloud) + direct AI investments.</p>
+<div class="data-row"><span class="label">Current gen</span><span class="value">Blackwell (B200, GB200)</span></div>
+<div class="data-row"><span class="label">Next gen</span><span class="value">Rubin (VR200) — shipping H2 2026</span></div>
+<div class="data-row"><span class="label">After that</span><span class="value">Rubin Ultra → Feynman</span></div>
+<div class="data-row"><span class="label">CUDA moat</span><span class="value">Millions of devs locked in</span></div>
+<div class="data-row"><span class="label">CEO</span><span class="value">Jensen Huang (since 1993)</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>AMD · US</h3><span class="tag">~10% share</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Instinct MI300X/MI355X/MI400 accelerators. ROCm software (open-source CUDA alternative). Growing fast — $100B Meta deal, 6GW OpenAI deal. CEO: Dr. Lisa Su.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Google TPU (via Broadcom)</h3><span class="tag">Custom ASIC</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Google architects the TPU, Broadcom implements the physical silicon, TSMC manufactures it.</strong> TPU v7 "Ironwood" is current gen. Validated for frontier training (Gemini 3, Claude Opus 4.5 trained on TPUs). 30-44% lower TCO vs. NVIDIA. Google now selling TPUs externally for first time.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Broadcom · US</h3><span class="tag">ASIC Kingmaker</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>The "arms dealer" of custom silicon. Designs the physical chip for Google (TPU), OpenAI ("Titan"), and reportedly Apple ("Baltra"). Also makes critical networking silicon (Tomahawk switches). CEO: Hock Tan.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Amazon Trainium (Annapurna Labs)</h3><span class="tag">Custom ASIC</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>AWS's custom training chip. Trainium2 deployed in "Project Rainier" for Anthropic. Less proven than TPU but improving. Also makes Graviton CPUs and Inferentia inference chips.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>OpenAI "Titan"</h3><span class="tag">In development</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Custom ASIC designed with Broadcom, TSMC 3nm. Optimized for inference. Mass production targeted H2 2026. ~40 engineers led by Richard Ho. Part of strategy to reduce NVIDIA dependence.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Arm · UK (SoftBank)</h3><span class="tag">Architecture</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Doesn't make chips. Designs CPU architectures that everyone licenses: NVIDIA Grace, Amazon Graviton, Apple M-series. Now designing custom CPUs for OpenAI's Broadcom chip. CEO: Rene Haas.</p></div>
+</div>
+</div>
+
+<div class="concept blue">
+<strong>CUDA moat explained:</strong> CUDA is NVIDIA's proprietary software platform for GPU programming. Millions of developers, thousands of optimized libraries, years of ecosystem lock-in. Switching to AMD (ROCm) or TPUs (JAX/XLA) means rewriting code. This software lock-in is arguably more valuable than the hardware itself.
+</div>
+
+<div class="concept blue">
+<strong>Fabless vs. full design:</strong> NVIDIA and AMD do the ENTIRE chip design in-house — architecture through physical transistor layout. They send the final GDSII blueprint directly to TSMC. Google and OpenAI define the architecture but need Broadcom for physical silicon design because they lack the thousands of specialized engineers needed for transistor-level layout.
+</div>
+</section>
+
+<!-- LAYER 7: MEMORY -->
+<section class="section" id="s7">
+<div class="section-header">
+<div class="section-number">Layer 07 · Memory (HBM)</div>
+<h2 class="accent-purple">The Hidden Bottleneck</h2>
+<p class="section-desc">AI chips are only as fast as they can feed data to their compute cores. HBM (High Bandwidth Memory) is the critical component, and it's sold out through 2026.</p>
+</div>
+
+<div class="concept purple">
+<strong>What is HBM?</strong> Multiple DRAM dies stacked vertically like a multi-story building, connected by thousands of tiny wires (Through-Silicon Vias). One HBM3e stack delivers ~1,200 GB/s bandwidth vs. ~50 GB/s for standard DDR5 — a 24x improvement. Without HBM, AI GPUs would spend most time waiting for data. This is why Flash Attention exists — it minimizes HBM reads.
+</div>
+
+<div class="data-row"><span class="label">HBM3</span><span class="value">~819 GB/s · H100</span></div>
+<div class="data-row"><span class="label">HBM3e</span><span class="value">~1,200 GB/s · B200, MI300X</span></div>
+<div class="data-row"><span class="label">HBM4</span><span class="value">~2,800 GB/s · Rubin, MI400 (2026)</span></div>
+<div class="data-row"><span class="label">HBM4e</span><span class="value">TBD · Late 2027+</span></div>
+
+<div class="players" style="margin-top:1.25rem">
+<div class="player"><div><div class="player-name">SK Hynix · S. Korea</div><div class="player-detail">Dominant leader. NVIDIA's primary supplier. Overtook Samsung in DRAM revenue.</div></div><div class="player-role">53-62% HBM share</div></div>
+<div class="player"><div><div class="player-name">Samsung · S. Korea</div><div class="player-detail">Had quality issues (failed NVIDIA tests). Catching up on HBM4. "Samsung is back."</div></div><div class="player-role">17-35% share</div></div>
+<div class="player"><div><div class="player-name">Micron · US</div><div class="player-detail">50% higher capacity, 30% lower power claims. Exiting consumer memory for AI. 2026 capacity sold out.</div></div><div class="player-role">11-21% share</div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-val accent-purple">$35B</div><div class="stat-label">HBM TAM 2025</div></div>
+<div class="stat"><div class="stat-val accent-purple">$100B</div><div class="stat-label">HBM TAM 2028</div></div>
+<div class="stat"><div class="stat-val accent-purple">Sold Out</div><div class="stat-label">Through 2026</div></div>
+</div>
+</section>
+
+<!-- LAYER 8: NETWORKING -->
+<section class="section" id="s8">
+<div class="section-header">
+<div class="section-number">Layer 08 · Networking & Interconnects</div>
+<h2 class="accent-indigo">Moving Data Between GPUs</h2>
+<p class="section-desc">Training across thousands of GPUs requires moving data at enormous speed. Two types: scale-up (within a server) and scale-out (across servers in a data center).</p>
+</div>
+
+<div class="players">
+<div class="player"><div><div class="player-name">NVIDIA NVLink</div><div class="player-detail">Scale-up. Connects GPUs within a server. NVLink 5.0 (Rubin): 1.8 TB/s.</div></div><div class="player-role">Proprietary</div></div>
+<div class="player"><div><div class="player-name">NVIDIA InfiniBand</div><div class="player-detail">Scale-out. Connects servers across a data center. 400 Gb/s. Gold standard for training.</div></div><div class="player-role">Dominant</div></div>
+<div class="player"><div><div class="player-name">NVIDIA Spectrum-X</div><div class="player-detail">Ethernet-based alternative to InfiniBand. For mid-market data centers.</div></div><div class="player-role">Growing</div></div>
+<div class="player"><div><div class="player-name">Broadcom Tomahawk</div><div class="player-detail">Ethernet switch silicon. Co-packaged optical interconnects for next-gen.</div></div><div class="player-role">Key supplier</div></div>
+<div class="player"><div><div class="player-name">UALink Consortium</div><div class="player-detail">Open alternative to NVLink (AMD, Google, Microsoft, Meta). Not yet deployed.</div></div><div class="player-role">Future</div></div>
+</div>
+
+<div class="concept indigo">
+<strong>Next bottleneck:</strong> Photonics. Moving data optically (using light) instead of electrically is critical for scaling to million-GPU clusters. Multiple companies developing co-packaged optical interconnects.
+</div>
+</section>
+
+<!-- LAYER 9: SERVERS -->
+<section class="section" id="s9">
+<div class="section-header">
+<div class="section-number">Layer 09 · Server Assembly</div>
+<h2 class="accent-blue">Putting It All Together</h2>
+<p class="section-desc">GPUs, memory, networking, CPUs, power supplies, and cooling systems are assembled into server units that go into data centers.</p>
+</div>
+<div class="players">
+<div class="player"><div><div class="player-name">NVIDIA DGX / HGX</div><div class="player-detail">NVIDIA's own reference server designs. DGX = complete system (8 GPUs). HGX = baseboard for OEMs.</div></div><div class="player-role">Reference</div></div>
+<div class="player"><div><div class="player-name">Supermicro</div><div class="player-detail">Largest third-party AI server maker. Builds NVIDIA-based GPU servers at scale.</div></div><div class="player-role">Major OEM</div></div>
+<div class="player"><div><div class="player-name">Dell Technologies</div><div class="player-detail">PowerEdge servers with NVIDIA GPUs. Strong enterprise channel.</div></div><div class="player-role">Enterprise</div></div>
+<div class="player"><div><div class="player-name">Lenovo / HPE / Quanta / Foxconn</div><div class="player-detail">Other major server ODMs/OEMs building GPU servers for hyperscalers.</div></div><div class="player-role">Various</div></div>
+</div>
+<div class="concept blue"><strong>A single NVIDIA GB200 NVL72 rack:</strong> 72 Blackwell GPUs, ~72 kW power draw, liquid-cooled, costs hundreds of thousands of dollars. A 1 GW data center holds ~13,000-14,000 such racks.</div>
+</section>
+
+<!-- LAYER 10: POWER -->
+<section class="section" id="s10">
+<div class="section-header">
+<div class="section-number">Layer 10 · Energy & Power</div>
+<h2 class="accent-orange">The Physical Constraint</h2>
+<p class="section-desc">The single biggest constraint on AI scaling isn't chips — it's electricity. Data centers consume enormous amounts of power, and grid infrastructure can't keep up.</p>
+</div>
+<div class="stats">
+<div class="stat"><div class="stat-val accent-orange">~2%</div><div class="stat-label">Global electricity by data centers (2025)</div></div>
+<div class="stat"><div class="stat-val accent-orange">10 GW</div><div class="stat-label">Stargate target capacity</div></div>
+<div class="stat"><div class="stat-val accent-orange">7+ yrs</div><div class="stat-label">Grid interconnection queue in key markets</div></div>
+</div>
+<div class="players" style="margin-top:1rem">
+<div class="player"><div><div class="player-name">Natural Gas</div><div class="player-detail">Most common near-term power source for new data centers.</div></div><div class="player-role">Primary</div></div>
+<div class="player"><div><div class="player-name">Nuclear (existing + SMR)</div><div class="player-detail">Amazon/Google/Microsoft signing nuclear deals. Small Modular Reactors in development.</div></div><div class="player-role">Growing</div></div>
+<div class="player"><div><div class="player-name">Solar + Battery</div><div class="player-detail">Long-term sustainability. Intermittency is a challenge for 24/7 data centers.</div></div><div class="player-role">Supplemental</div></div>
+<div class="player"><div><div class="player-name">Crusoe Energy</div><div class="player-detail">Neocloud that uses stranded/flared natural gas. Building Stargate's Abilene campus.</div></div><div class="player-role">Innovative</div></div>
+</div>
+</section>
+
+<!-- LAYER 11: HYPERSCALERS -->
+<section class="section" id="s11">
+<div class="section-header">
+<div class="section-number">Layer 11 · Hyperscalers</div>
+<h2 class="accent-cyan">The $600 Billion Spenders</h2>
+<p class="section-desc">The Big Five cloud infrastructure providers are spending $600-690B on capex in 2026 — roughly triple from two years ago. ~75% targets AI infrastructure. They are the primary buyers of chips and the primary providers of compute to AI companies.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Amazon (AWS)</h3><span class="tag">~$200B capex</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Largest spender. Built $11B Indiana campus for Anthropic. Custom chips: Trainium2 (training), Inferentia (inference), Graviton (CPU). Project Rainier: 500K→1M Trainium chips for Anthropic. Invested $8B in Anthropic.</p>
+<p><strong>Marketplace:</strong> AWS Bedrock — managed API access to Claude, Llama, Mistral, Cohere, Stability, and Amazon's own Titan models.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Google (GCP)</h3><span class="tag">~$175-185B capex</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>TPU v7 deployed. $52B Anthropic deal (1M TPUs). Selling TPUs externally for first time. Own frontier lab (DeepMind). Invested ~$4B in Anthropic. <strong>Marketplace:</strong> Vertex AI.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Microsoft (Azure)</h3><span class="tag">~$120B+ capex</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Maia custom chip (behind schedule). $30B Azure commitment with Anthropic. OpenAI's historical primary cloud. Hired Mustafa Suleyman to lead Microsoft AI. <strong>Marketplace:</strong> Azure AI Foundry.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Meta</h3><span class="tag">~$115-135B capex</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Builds massive internal GPU clusters. $100B AMD deal. Does NOT sell cloud — all compute is for internal AI (FAIR research lab, Llama training, Instagram/Facebook inference). Custom MTIA chip for inference.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Oracle (OCI)</h3><span class="tag">~$50B capex</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Signed $30B unnamed cloud deal (likely OpenAI-related). Building Stargate Abilene campus (450K+ GB200 GPUs). 15-year lease with OpenAI. <strong>Marketplace:</strong> OCI Generative AI.</p></div>
+</div>
+</div>
+
+<div class="concept cyan">
+<strong>How AI labs procure compute:</strong> (1) Cloud rental — most expensive, most flexible. (2) Investment partnerships — hyperscaler invests equity, AI lab commits to cloud spending. (3) Direct chip purchase — Anthropic bought 400K TPU v7 chips for ~$10B. (4) Colocation — rent physical space, deploy own hardware. (5) Own data centers — most capital-intensive, best long-term economics.
+</div>
+</section>
+
+<!-- LAYER 12: NEOCLOUDS -->
+<section class="section" id="s12">
+<div class="section-header">
+<div class="section-number">Layer 12 · Neoclouds</div>
+<h2 class="accent-cyan">The GPU Specialists</h2>
+<p class="section-desc">Purpose-built GPU cloud providers that do nothing but AI compute. 50-70% cheaper than hyperscalers because they don't support general-purpose cloud services — just GPUs.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>CoreWeave</h3><span class="tag">$55B backlog</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Largest neocloud. Started as Ethereum mining. IPO'd March 2025. $22.4B OpenAI deal. $14.2B Meta deal. Microsoft was 62% of 2024 revenue. NVIDIA holds ~6% equity. 250K+ GPUs across 32+ data centers. Kubernetes-native, InfiniBand networking.</p>
+<p><strong>Why hyperscalers are customers:</strong> Microsoft needed overflow GPU capacity for OpenAI workloads when ChatGPT exploded. CoreWeave charges ~50% less and achieves higher GPU utilization because it only does one thing.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Lambda Labs</h3><span class="tag">Developer Cloud</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Developer-friendly. Zero egress fees. NVIDIA investor. ~$2.99/hr for H100. 50% academic discount. One-click GPU cluster deployments.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Others</h3><span class="tag">Ecosystem</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Crusoe:</strong> Green compute using stranded natural gas. Building Stargate Abilene. <strong>Nebius:</strong> Yandex spinoff, European-focused. $4.2B funding. <strong>RunPod:</strong> Budget GPU cloud + serverless inference. <strong>Vast.ai:</strong> Marketplace model, cheapest but no SLA. <strong>Together AI:</strong> Inference + training platform with GB200 clusters.</p>
+<p>Market consolidating: Paperspace/DigitalOcean GPU and Jarvis Labs shut down in Q1 2026.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- LAYER 13: MODEL TRAINING -->
+<section class="section" id="s13">
+<div class="section-header">
+<div class="section-number">Layer 13 · Frontier Model Training</div>
+<h2 class="accent-purple">Building Intelligence</h2>
+<p class="section-desc">The companies that train the largest AI models from scratch. Costs $500M–$2B+ per frontier model. Requires tens of thousands of GPUs running continuously for months.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Anthropic (Claude)</h3><span class="tag">>2 GW committed</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Most diversified compute strategy.</strong> AWS Trainium (Project Rainier, 500K→1M chips). Google TPU v7 (1M chips, $52B deal). Microsoft Azure + NVIDIA ($30B). Own data centers via Fluidstack ($50B). Three chip architectures provide negotiating leverage and resilience.</p>
+<p>Revenue run rate $3-5B by late 2025. Expects to break even by 2028. CEO: Dario Amodei. CTO: Rahul Patil (ex-Stripe).</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>OpenAI (GPT)</h3><span class="tag">10 GW Stargate</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Most concentrated strategy.</strong> Stargate: $500B JV with SoftBank, Oracle, MGX. 10GW NVIDIA, 6GW AMD, 10GW Broadcom custom chip ("Titan"). Revenue ~$12B+ run rate. Projects $74B operating losses by 2028. CEO: Sam Altman.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Google DeepMind (Gemini)</h3><span class="tag">Internal TPUs</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Virtually unlimited access to Google's TPU fleet. Trains Gemini internally. Unique: both a compute provider AND a frontier AI lab.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Meta AI (Llama)</h3><span class="tag">Private clusters</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p>Massive internal GPU fleet (NVIDIA + AMD). $100B AMD deal. Open-sources model weights (Llama). All compute for internal use — does NOT sell cloud.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Others</h3><span class="tag">Scaling</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p><strong>xAI:</strong> Elon Musk, "Colossus" ~100K H100 cluster in Memphis. <strong>Mistral:</strong> French lab, multi-cloud. <strong>Cohere:</strong> Enterprise-focused. <strong>AI21:</strong> Israeli lab. <strong>DeepSeek:</strong> Chinese lab, novel architectures (MLA).</p></div>
+</div>
+</div>
+
+<div class="concept purple">
+<strong>What training actually involves:</strong> Curating terabytes of text data → tokenizing → loading onto GPU cluster → running forward pass (compute loss) → backward pass (compute gradients) → optimizer step (update weights) → repeat billions of times over months. Stable distributed training across 10,000+ GPUs is an extreme engineering challenge: any GPU failure can corrupt the run.
+</div>
+</section>
+
+<!-- LAYER 14: INFERENCE ENGINEERING -->
+<section class="section" id="s14">
+<div class="section-header">
+<div class="section-number">Layer 14 · Inference Optimization</div>
+<h2 class="accent-rose">Making Models Fast</h2>
+<p class="section-desc">A trained model is just weight files. To serve it to millions of users requires reimplementing the forward pass with hardware-aware optimizations. This is where the reference code (Hugging Face) meets production engineering (vLLM).</p>
+</div>
+
+<div class="concept rose">
+<strong>Why HF is slow, vLLM is fast:</strong> Hugging Face Transformers is a research library — readable, hackable, supports 300K+ models. vLLM is a serving engine — one model, maximum speed. Same math, different hardware execution. HF materializes the full N×N attention matrix in HBM. vLLM uses Flash Attention to tile the computation in SRAM. HF allocates KV-cache as padded tensors. vLLM uses PagedAttention (virtual memory paging). HF batches statically. vLLM batches continuously at the iteration level.
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Key Optimizations</h3><span class="tag">Hardware-Aware</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Flash Attention:</strong> Tiles Q×K^T×V computation in SRAM, never materializes full attention matrix in HBM. Same math, dramatically fewer memory round-trips.</p>
+<p><strong>PagedAttention:</strong> Manages KV-cache like OS virtual memory pages. No padding waste. Shared prefixes stored once. Fits far more concurrent requests per GPU.</p>
+<p><strong>Continuous Batching:</strong> Insert new requests into running batch at iteration level. GPU never idles waiting for a batch to complete.</p>
+<p><strong>Fused Kernels:</strong> RMSNorm + linear + activation in one kernel launch. One HBM read/write instead of six.</p>
+<p><strong>Quantization:</strong> FP16→INT8/INT4 reduces memory footprint 2-4x. 70B model: 140GB (FP16) → 35GB (INT4). Fits on one GPU instead of two.</p>
+<p><strong>Speculative Decoding:</strong> Small draft model generates candidate tokens. Large model verifies in parallel. Multiple tokens per forward pass.</p>
+</div>
+</div>
+</div>
+
+<div class="players" style="margin-top:1rem">
+<div class="player"><div><div class="player-name">vLLM</div><div class="player-detail">UC Berkeley. Open-source. Gold standard. PagedAttention + continuous batching.</div></div><div class="player-role">Apache 2.0</div></div>
+<div class="player"><div><div class="player-name">TGI (Text Generation Inference)</div><div class="player-detail">Hugging Face. Written in Rust. Docker-native.</div></div><div class="player-role">Apache 2.0</div></div>
+<div class="player"><div><div class="player-name">TensorRT-LLM</div><div class="player-detail">NVIDIA. Compiles model to optimized CUDA kernels. Fastest on NVIDIA hardware.</div></div><div class="player-role">NVIDIA only</div></div>
+<div class="player"><div><div class="player-name">llama.cpp / Ollama</div><div class="player-detail">CPU/edge inference. GGUF quantization format. Run on laptops.</div></div><div class="player-role">Local/edge</div></div>
+</div>
+
+<div class="flow"><span>HF reference code (correct, slow)</span><span class="arrow">→</span><span>vLLM reimplements with optimized kernels</span><span class="arrow">→</span><span>Same output, 5-15x throughput</span></flow>
+</section>
+
+<!-- LAYER 15: PLATFORMS -->
+<section class="section" id="s15">
+<div class="section-header">
+<div class="section-number">Layer 15 · Hosting, Platforms & Marketplaces</div>
+<h2 class="accent-pink">Where Models Meet Developers</h2>
+<p class="section-desc">These companies take trained models and serve them to developers via API. Three tiers: inference API platforms, hyperscaler marketplaces, and custom hardware providers.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Inference API Platforms</h3><span class="tag">Thin-margin optimizers</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Rent GPUs from hyperscalers/neoclouds. Add value through inference optimization (custom kernels, quantization, batching). Operate on thin compute margins, monetize through the software layer.</p>
+<p><strong>Together AI:</strong> 200+ models, sub-100ms latency, GB200 clusters. <strong>Fireworks AI:</strong> Custom FireAttention CUDA kernels, 4x faster than vLLM. Founded by PyTorch team. <strong>Replicate:</strong> Simplest deployment, great for prototyping. <strong>Modal:</strong> Serverless compute, sub-second cold starts. <strong>Baseten / Anyscale:</strong> Production model serving + MLOps.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Hyperscaler Marketplaces</h3><span class="tag">Enterprise lock-in</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Same function as inference platforms BUT run on hyperscaler-owned infrastructure inside the customer's existing cloud. Wins on operational convenience (existing billing, security, compliance), not on price or performance.</p>
+<p><strong>AWS Bedrock:</strong> Claude, Llama, Mistral, Cohere, Titan. <strong>Google Vertex AI:</strong> Gemini, Claude, Llama, Mistral. <strong>Azure AI Foundry:</strong> GPT-4, Claude, Llama, Mistral. <strong>Oracle OCI Gen AI:</strong> Smaller but growing.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Custom Hardware Inference</h3><span class="tag">Proprietary silicon</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Built their own chips specifically for fast inference. Eye-popping speeds but limited model support.</p>
+<p><strong>Groq:</strong> LPU (Language Processing Unit). Ultra-fast sequential token generation. <strong>Cerebras:</strong> Wafer-Scale Engine — entire wafer as one chip (2.6T transistors). <strong>SambaNova:</strong> Reconfigurable Dataflow Units.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Open-Source Ecosystem</h3><span class="tag">Distribution rails</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>Hugging Face:</strong> The GitHub of ML. Hosts 300K+ models. Provides Transformers library (reference code), Inference Endpoints (hosted serving), and the model distribution platform everyone uses. Model companies publish weights + architecture code here.</p>
+<p><strong>OpenRouter:</strong> Meta-layer API that routes across multiple providers (Together, Fireworks, Groq, Anthropic, OpenAI). Picks best provider by price/latency/availability.</p>
+</div>
+</div>
+</div>
+
+<div class="concept pink">
+<strong>Model distribution channels:</strong> A trained model reaches users through: (1) Direct API from the model company. (2) Inference platforms (Together, Fireworks). (3) Hyperscaler marketplaces (Bedrock, Vertex). (4) Self-hosting on rented GPUs (vLLM + CoreWeave). (5) Edge/local (llama.cpp on laptops). Most successful companies use ALL channels simultaneously — different margins, different customer segments.
+</div>
+
+<div class="concept pink">
+<strong>What's in an "open" model release?</strong> Weights (always). Architecture code (always — you can't load weights without it). Tokenizer (always). Training code (almost never). Training data (almost never). The architecture code is typically contributed to HF Transformers by the model company, or bundled in the model repo (loaded via trust_remote_code=True).
+</div>
+</section>
+
+<!-- LAYER 16: APPLICATION LAYER -->
+<section class="section" id="s16">
+<div class="section-header">
+<div class="section-number">Layer 16 · Application Layer</div>
+<h2 class="accent-lime">Where AI Meets the World</h2>
+<p class="section-desc">Developers and companies build products on top of model APIs. This is where the entire supply chain delivers value to the real world.</p>
+</div>
+<div class="players">
+<div class="player"><div><div class="player-name">AI-native apps</div><div class="player-detail">Perplexity (search), Cursor (coding), Jasper (writing), Harvey (legal), Glean (enterprise search)</div></div><div class="player-role">End products</div></div>
+<div class="player"><div><div class="player-name">Enterprise integrations</div><div class="player-detail">Companies embedding Claude/GPT into existing workflows via Bedrock/Vertex APIs</div></div><div class="player-role">B2B</div></div>
+<div class="player"><div><div class="player-name">Developer tools</div><div class="player-detail">LangChain, LlamaIndex, Haystack — orchestration frameworks for building AI apps</div></div><div class="player-role">Middleware</div></div>
+<div class="player"><div><div class="player-name">Observability</div><div class="player-detail">Weights & Biases, Helicone, Langfuse — monitoring, evaluation, cost tracking</div></div><div class="player-role">MLOps</div></div>
+<div class="player"><div><div class="player-name">Vector databases</div><div class="player-detail">Pinecone, Weaviate, Qdrant, Chroma — store embeddings for RAG applications</div></div><div class="player-role">Infrastructure</div></div>
+<div class="player"><div><div class="player-name">Guardrails & Safety</div><div class="player-detail">Guardrails AI, Rebuff, NeMo Guardrails — prevent harmful outputs, enforce policies</div></div><div class="player-role">Safety</div></div>
+</div>
+</section>
+
+<!-- LAYER 17: END USERS -->
+<section class="section" id="s17">
+<div class="section-header">
+<div class="section-number">Layer 17 · End Users</div>
+<h2 class="accent-teal">You, the Human</h2>
+<p class="section-desc">When you type a question into Claude, ChatGPT, or any AI application — this entire supply chain activates in under a second.</p>
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>You type a message</h4><p>Your text travels to a data center.</p></div>
+<div class="chain-step"><h4>Tokenizer converts text → token IDs</h4><p>Your words become numbers a model understands.</p></div>
+<div class="chain-step"><h4>Tokens enter the model's forward pass</h4><p>Embeddings → attention (Q×K^T×V) → residual connections → MLP → layer norm → repeat N times. Running on GPU compute cores, reading parameters from HBM.</p></div>
+<div class="chain-step"><h4>KV-cache stores context</h4><p>Each generated token's Key/Value vectors cached in HBM via PagedAttention so subsequent tokens don't recompute attention over the full history.</p></div>
+<div class="chain-step"><h4>Token generated autoregressively</h4><p>One token at a time, streamed back as Server-Sent Events. Each token requires a full forward pass through all layers.</p></div>
+<div class="chain-step active"><h4>Response appears on your screen</h4><p>Tokens decoded back to text. The illusion of typing. Powered by: ASML's light → TSMC's transistors → SK Hynix's memory → NVIDIA's architecture → CUDA's kernels → vLLM's optimization → all running in a data center burning megawatts of electricity.</p></div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="stat-val accent-teal">~18</div><div class="stat-label">Supply chain layers</div></div>
+<div class="stat"><div class="stat-val accent-teal"><1s</div><div class="stat-label">Time to first token</div></div>
+<div class="stat"><div class="stat-val accent-teal">$975B</div><div class="stat-label">Industry behind your query</div></div>
+</div>
+</section>
+
+<!-- GEOPOLITICS SECTION -->
+<section class="section" id="geo">
+<div class="section-header">
+<div class="section-number">Appendix · Geopolitics & Future</div>
+<h2>The Power Map</h2>
+</div>
+
+<div class="cards">
+<div class="card">
+<div class="card-head"><h3>US-China Chip War</h3><span class="tag">Ongoing</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>US export controls block NVIDIA selling H100/Blackwell to China. ASML can't ship EUV to China. TSMC can't fab advanced chips for Chinese companies. China invests hundreds of billions domestically but remains ~a decade behind on leading-edge logic.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>CHIPS Act & Subsidy Race</h3><span class="tag">$100B+</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body"><p><strong>US:</strong> $52.7B (CHIPS Act). <strong>Japan:</strong> 10T+ yen (Rapidus targeting 2nm). <strong>EU:</strong> €43B target. <strong>India:</strong> $18B, 6 fabs approved. <strong>S. Korea:</strong> Massive tax incentives for Samsung/SK Hynix.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Multi-Layer Players</h3><span class="tag">Vertical integration</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p><strong>NVIDIA:</strong> Chip design + networking + software + cloud + AI investments. Most vertically integrated.</p>
+<p><strong>Google:</strong> Cloud + chip design (TPU) + AI lab + model company. Both provider and consumer.</p>
+<p><strong>Amazon:</strong> Cloud + custom chips (Trainium/Graviton) + model hosting (Bedrock).</p>
+<p><strong>Samsung:</strong> Memory + foundry + consumer electronics. Broadest but underperforming in foundry and HBM.</p>
+<p><strong>Broadcom:</strong> Custom ASIC design + networking silicon + optical interconnects. The middleman everyone needs.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>What to Watch in 2026-2027</h3><span class="tag">Forward</span><span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="card-body">
+<p>Rubin GPU ramp (H2 2026). TPU adoption beyond Google. OpenAI's "Titan" chip production. HBM4 yield battle. The $600B capex payback question. 70% of GPU spend shifting to inference. Power grid as the binding constraint.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+<p>AI Landscape · March 2026 Edition<br>Built from research across 100+ sources · Data accurate as of March 17, 2026<br>Made for understanding the entire AI compute supply chain</p>
+</footer>
+
+<script>
+// Card toggle
+// Inject chevrons into all card-heads
+const chevronSVG='<span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>';
+document.querySelectorAll('.card-head').forEach(h=>{
+h.insertAdjacentHTML('beforeend',chevronSVG);
+});
+
+// Card toggle
+document.querySelectorAll('.card-head').forEach(h=>{
+h.addEventListener('click',()=>{
+const card=h.parentElement;
+const wasOpen=card.classList.contains('open');
+card.classList.toggle('open');
+})
+});
+
+// Nav scroll + active state
+const nav=document.getElementById('nav');
+const navBtns=document.querySelectorAll('.nav-btn');
+const sections=document.querySelectorAll('.section[id]');
+
+navBtns.forEach(btn=>{
+btn.addEventListener('click',()=>{
+const target=document.getElementById(btn.dataset.target);
+if(target){
+const y=target.getBoundingClientRect().top+window.pageYOffset-60;
+window.scrollTo({top:y,behavior:'smooth'});
+}
+});
+});
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+const id=e.target.id;
+navBtns.forEach(b=>{
+b.classList.toggle('active',b.dataset.target===id);
+if(b.dataset.target===id){
+b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+});
+}
+});
+},{rootMargin:'-30% 0px -60% 0px',threshold:0});
+
+sections.forEach(s=>observer.observe(s));
+
+// Animate sections on scroll
+const animObs=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.style.opacity='1';
+e.target.style.transform='translateY(0)';
+}
+});
+},{rootMargin:'0px 0px -10% 0px',threshold:0.05});
+
+document.querySelectorAll('.section').forEach(s=>{
+s.style.opacity='0';
+s.style.transform='translateY(20px)';
+s.style.transition='opacity .6s var(--ease), transform .6s var(--ease)';
+animObs.observe(s);
+});
+
+// PWA Service Worker
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('data:text/javascript,self.addEventListener("fetch",e=>e.respondWith(fetch(e.request)))').catch(()=>{});
+}
+</script>
+</body>
+</html>
