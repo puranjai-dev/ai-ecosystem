@@ -115,6 +115,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 .data-row .label{color:var(--text2);flex-shrink:0}
 .data-row .value{font-family:var(--mono);font-weight:500;text-align:right;font-size:.78rem}
 
+/* STACK TOGGLE */
+.stack-toggle{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:100px;padding:3px;gap:2px;margin-top:1.75rem;animation:fadeUp .8s var(--ease) .35s both;max-width:340px}
+.stack-toggle button{flex:1;padding:.55rem 1rem;border:none;background:transparent;color:var(--text3);font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;border-radius:100px;cursor:pointer;transition:all .25s var(--ease);white-space:nowrap}
+.stack-toggle button.active{background:var(--bg);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.stack-toggle button:first-child.active{color:var(--cyan)}
+.stack-toggle button:last-child.active{color:var(--amber)}
+.stack-hw,.stack-sw{display:none}
+.stack-hw.visible,.stack-sw.visible{display:block}
+
 /* FOOTER */
 .footer{padding:3rem 1.5rem;text-align:center;color:var(--text3);font-size:.72rem;line-height:1.8}
 .footer a{color:var(--text2);text-decoration:none}
@@ -150,16 +159,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 <h1>From Sand to<br><span>Intelligence</span></h1>
 <p>The complete map of every company, process, and technology that connects a grain of sand to an AI model answering your question.</p>
 <div class="hero-meta">
-<span>18 Layers</span>
-<span>200+ Players</span>
+<span>34 Layers</span>
+<span>350+ Players</span>
 <span>$975B Market</span>
+</div>
+<div class="stack-toggle" id="stackToggle">
+<button class="active" data-stack="hw">⚡ Hardware Stack</button>
+<button data-stack="sw">🧠 Software Stack</button>
 </div>
 <div class="scroll-hint"><span></span></div>
 </section>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
-<div class="nav-inner">
+<div class="nav-inner" id="navHw">
 <button class="nav-btn active" data-target="s0">Sand</button>
 <button class="nav-btn" data-target="s1">Wafers</button>
 <button class="nav-btn" data-target="s2">Equipment</button>
@@ -179,9 +192,28 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 <button class="nav-btn" data-target="s16">Apps</button>
 <button class="nav-btn" data-target="s17">Users</button>
 </div>
+<div class="nav-inner" id="navSw" style="display:none">
+<button class="nav-btn active" data-target="sw0">GPU Code</button>
+<button class="nav-btn" data-target="sw1">Compilers</button>
+<button class="nav-btn" data-target="sw2">Frameworks</button>
+<button class="nav-btn" data-target="sw3">Distributed</button>
+<button class="nav-btn" data-target="sw4">Data Pipeline</button>
+<button class="nav-btn" data-target="sw5">Architecture</button>
+<button class="nav-btn" data-target="sw6">Alignment</button>
+<button class="nav-btn" data-target="sw7">Formats</button>
+<button class="nav-btn" data-target="sw8">Inference Opt</button>
+<button class="nav-btn" data-target="sw9">Serving</button>
+<button class="nav-btn" data-target="sw10">Orchestration</button>
+<button class="nav-btn" data-target="sw11">RAG & Data</button>
+<button class="nav-btn" data-target="sw12">Evals</button>
+<button class="nav-btn" data-target="sw13">MLOps</button>
+<button class="nav-btn" data-target="sw14">Safety</button>
+<button class="nav-btn" data-target="sw15">Dev UX</button>
+</div>
 </nav>
 
 <!-- LAYER 0: RAW MATERIALS -->
+<div class="stack-hw visible" id="hwStack">
 <section class="section" id="s0">
 <div class="section-header">
 <div class="section-number">Layer 00 · Raw Materials</div>
@@ -797,35 +829,704 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:
 </div>
 </div>
 </section>
+</div><!-- end hwStack -->
+
+<!-- SOFTWARE STACK -->
+<div class="stack-sw" id="swStack">
+
+<!-- SW0: GPU PROGRAMMING -->
+<section class="section" id="sw0">
+<div class="section-header">
+<div class="section-number">SW Layer 00 · GPU Programming</div>
+<h2 class="accent-amber">Talking to Silicon</h2>
+<p class="section-desc">The lowest software layer — code that communicates directly with GPU hardware. CUDA's dominance here mirrors ASML's in lithography: a single proprietary platform the entire ecosystem depends on.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>CUDA · NVIDIA</h3><span class="tag">Monopoly</span></div>
+<div class="card-body">
+<p><strong>The bedrock of AI software.</strong> C/C++ extensions for writing GPU programs (kernels). Every AI framework, every training run, every inference server ultimately calls CUDA kernels. NVIDIA's deepest moat — switching away means rewriting the entire software stack.</p>
+<p>Includes cuBLAS (matrix math), cuDNN (neural network primitives), cuFFT (Fourier transforms), NCCL (multi-GPU communication). When PyTorch calls <code>torch.matmul()</code>, it dispatches to cuBLAS under the hood.</p>
+<div class="data-row"><span class="label">Developer ecosystem</span><span class="value">Millions locked in</span></div>
+<div class="data-row"><span class="label">Libraries</span><span class="value">cuBLAS, cuDNN, NCCL, cuFFT</span></div>
+<div class="data-row"><span class="label">Compiles to</span><span class="value">PTX (GPU assembly)</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Triton · OpenAI</h3><span class="tag">Rising star</span></div>
+<div class="card-body">
+<p>Python-like language for writing GPU kernels without raw CUDA C++. You define tile-level computation, Triton compiles to optimized GPU code. <strong>Flash Attention 2 was written in Triton.</strong> Becoming the standard for ML researchers who need custom kernels. PyTorch's torch.compile backend (Inductor) generates Triton code.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>ROCm · AMD</h3><span class="tag">Open-source</span></div>
+<div class="card-body">
+<p>AMD's answer to CUDA. Includes HIP — a translation layer that can port CUDA code with minimal changes. Historically less mature but improving. MI300X adoption depends on ROCm quality. The software gap, not hardware, is AMD's real disadvantage.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Others</h3><span class="tag">Niche</span></div>
+<div class="card-body">
+<p><strong>Metal</strong> (Apple) — GPU programming for Apple Silicon. MLX framework runs on Metal. Relevant for on-device inference on Mac/iPhone.</p>
+<p><strong>SYCL / oneAPI</strong> (Intel) — Cross-platform GPU programming. Limited AI adoption.</p>
+<p><strong>Vulkan Compute</strong> — Cross-vendor GPU API. Used by some edge/mobile inference runtimes.</p>
+</div>
+</div>
+</div>
+
+<div class="concept amber">
+<strong>How CUDA creates lock-in:</strong> A researcher writes PyTorch code → PyTorch calls cuDNN for attention → cuDNN calls cuBLAS for matrix multiplications → cuBLAS calls CUDA kernels → CUDA compiles to PTX → PTX runs on NVIDIA GPU. Every layer in this chain is NVIDIA-specific. Moving to AMD means replacing cuDNN (with MIOpen), cuBLAS (with rocBLAS), and hoping HIP translates the CUDA correctly. This is why ROCm quality matters more than AMD chip specs.
+</div>
+
+<div class="flow"><span>Your Python code</span><span class="arrow">→</span><span>PyTorch</span><span class="arrow">→</span><span>cuDNN/cuBLAS</span><span class="arrow">→</span><span>CUDA kernels</span><span class="arrow">→</span><span>PTX assembly</span><span class="arrow">→</span><span>GPU hardware</span></div>
+</section>
+
+<!-- SW1: COMPILERS -->
+<section class="section" id="sw1">
+<div class="section-header">
+<div class="section-number">SW Layer 01 · Compilers & Runtime</div>
+<h2 class="accent-amber">From Math to Machine Code</h2>
+<p class="section-desc">These take high-level model descriptions and compile them into optimized GPU execution plans. The difference between "runs" and "runs fast" often lives in this layer.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>XLA · Google</h3><span class="tag">TPU Native</span></div>
+<div class="card-body">
+<p><strong>Accelerated Linear Algebra.</strong> Takes computation graphs from JAX/TensorFlow and compiles into optimized code for TPUs and GPUs. Aggressive kernel fusion (combines multiple operations into one), memory layout optimization, and operator scheduling. The reason JAX on TPUs is fast. Used by Google DeepMind (Gemini) and Anthropic (Claude training).</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>torch.compile Stack · PyTorch</h3><span class="tag">PyTorch 2.0+</span></div>
+<div class="card-body">
+<p>Three components: <strong>Dynamo</strong> captures the computation graph from eager Python code (no code rewrite needed). <strong>AOTAutograd</strong> traces the backward pass ahead of time. <strong>Inductor</strong> generates optimized Triton kernels. Just add <code>model = torch.compile(model)</code> and get 1.5-3x speedup. Closing the gap between PyTorch's ease-of-use and XLA's raw speed.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>TensorRT · NVIDIA</h3><span class="tag">Inference</span></div>
+<div class="card-body">
+<p>Inference-specific compiler. Takes a trained model, optimizes it for a specific NVIDIA GPU: layer fusion, INT8/FP16 precision calibration, memory planning. Fastest inference on NVIDIA hardware. TensorRT-LLM extends it specifically for LLM serving.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>ONNX Runtime · Microsoft</h3><span class="tag">Cross-platform</span></div>
+<div class="card-body"><p>Cross-platform inference runtime. Convert model to ONNX format, run it on CPU, GPU, mobile, or edge. More portable than TensorRT (not NVIDIA-locked), but usually slower. Good for deployment diversity.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>MLIR & TVM</h3><span class="tag">Infrastructure</span></div>
+<div class="card-body">
+<p><strong>MLIR</strong> (Google/LLVM) — Compiler infrastructure for building domain-specific compilers. XLA and other tools increasingly built on MLIR. Think of it as "LLVM for ML."</p>
+<p><strong>Apache TVM</strong> — Open-source deep learning compiler. Auto-tunes models for specific hardware. Used in some edge deployments. WebLLM (in-browser inference) runs on TVM.</p>
+</div>
+</div>
+</div>
+
+<div class="concept amber">
+<strong>Eager vs. compiled execution:</strong> <strong>Eager mode</strong> (PyTorch default) = each operation runs immediately, like normal Python. Easy to debug, print intermediate values, set breakpoints. <strong>Compiled mode</strong> (XLA, torch.compile) = the framework first traces the full computation graph, then optimizes and executes it all at once. Faster but harder to debug. Research uses eager. Production uses compiled.
+</div>
+</section>
+
+<!-- SW2: FRAMEWORKS -->
+<section class="section" id="sw2">
+<div class="section-header">
+<div class="section-number">SW Layer 02 · Deep Learning Frameworks</div>
+<h2 class="accent-green">Where Researchers Write Code</h2>
+<p class="section-desc">The tools researchers and engineers actually use to define, train, and run neural networks. PyTorch dominates like TSMC dominates foundries — ~80%+ of all AI research.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>PyTorch · Meta</h3><span class="tag">~80% share</span></div>
+<div class="card-body">
+<p><strong>The dominant framework.</strong> Eager execution (runs line by line like normal Python) makes debugging natural. Dynamic computation graphs. Every major model (Llama, GPT, most research) built in PyTorch. <code>torch.compile</code> (2.0+) adds compilation for production speed.</p>
+<p>Key modules: <code>nn.Module</code> (model definition), <code>autograd</code> (automatic differentiation), <code>torch.distributed</code> (multi-GPU), <code>torch.cuda</code> (GPU management). The reference HF Transformers code is PyTorch.</p>
+<div class="data-row"><span class="label">Used by</span><span class="value">Meta, OpenAI, Mistral, most labs</span></div>
+<div class="data-row"><span class="label">Key feature</span><span class="value">Eager mode + torch.compile</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>JAX · Google</h3><span class="tag">~15% share</span></div>
+<div class="card-body">
+<p>Functional, composable, XLA-compiled. "NumPy that runs on TPUs with autodiff." Key primitives: <code>jit</code> (compile), <code>vmap</code> (auto-vectorize), <code>pmap</code> (auto-parallelize), <code>grad</code> (differentiation). Used by Google DeepMind (Gemini) and Anthropic (Claude). Steeper learning curve but more elegant for large-scale distributed training. Neural network libraries on top: <strong>Flax</strong> (Google official), <strong>Equinox</strong> (community, more Pythonic).</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>TensorFlow · Google</h3><span class="tag">Legacy</span></div>
+<div class="card-body"><p>The original dominant framework, now in decline for research. TF2 tried to match PyTorch ergonomics but the community had already shifted. Still widely used in production (TF Serving, TF Lite for mobile). Keras provides the high-level API.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>MLX · Apple</h3><span class="tag">Apple Silicon</span></div>
+<div class="card-body"><p>New framework optimized for Apple Silicon (M1-M4 chips). Enables efficient on-device inference on Macs and iPhones. NumPy-like API. Growing ecosystem for local LLM serving. Unified memory architecture (CPU and GPU share memory) gives it a unique advantage.</p></div>
+</div>
+</div>
+
+<div class="flow"><span>Researcher writes PyTorch</span><span class="arrow">→</span><span>Trains model</span><span class="arrow">→</span><span>Publishes weights to HF</span><span class="arrow">→</span><span>vLLM reimplements forward pass</span><span class="arrow">→</span><span>Serves via API</span></div>
+</section>
+
+<!-- SW3: DISTRIBUTED TRAINING -->
+<section class="section" id="sw3">
+<div class="section-header">
+<div class="section-number">SW Layer 03 · Distributed Training</div>
+<h2 class="accent-green">10,000 GPUs Working as One</h2>
+<p class="section-desc">Training a frontier model across thousands of GPUs requires specialized software for parallelism, communication, and fault tolerance. A single GPU failure during a month-long training run can corrupt everything.</p>
+</div>
+
+<div class="concept green">
+<strong>The three types of parallelism:</strong> <strong>Data parallelism</strong> — each GPU gets a copy of the model, processes different data, gradients are averaged. Simplest. <strong>Tensor parallelism</strong> — each layer is split across GPUs (GPU 1 computes half of each layer). Requires fast NVLink. <strong>Pipeline parallelism</strong> — different layers on different GPUs (GPU 1 does layers 1-20, GPU 2 does 21-40). Has "pipeline bubble" inefficiency. Frontier training uses all three simultaneously.
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Megatron-LM · NVIDIA</h3><span class="tag">Gold standard</span></div>
+<div class="card-body"><p>The reference implementation for large-scale transformer training. Implements all three parallelism types. NVIDIA open-sourced it. Most frontier labs build on Megatron's ideas or directly fork it. Handles the complex interplay of tensor/pipeline/data parallelism scheduling.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>DeepSpeed · Microsoft</h3><span class="tag">ZeRO</span></div>
+<div class="card-body"><p>Key innovation: <strong>ZeRO (Zero Redundancy Optimizer)</strong>. Shards optimizer states (Stage 1), gradients (Stage 2), and parameters (Stage 3) across GPUs — so each GPU only stores 1/N of the full state. Lets you train models that don't fit in one GPU's memory. ZeRO-Offload can spill to CPU RAM. Widely used alongside Megatron.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>FSDP · PyTorch</h3><span class="tag">Native</span></div>
+<div class="card-body"><p><strong>Fully Sharded Data Parallelism.</strong> PyTorch's built-in answer to DeepSpeed ZeRO. Same concept (shard everything across GPUs) but integrated directly into PyTorch — no external dependency. Gaining rapid adoption because it's simpler to use.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>NCCL · NVIDIA</h3><span class="tag">Communication</span></div>
+<div class="card-body"><p><strong>NVIDIA Collective Communications Library.</strong> The plumbing every distributed framework uses. Handles all-reduce (average gradients across GPUs), all-gather (reassemble sharded tensors), broadcast, reduce-scatter. Runs over NVLink (within server) and InfiniBand (across servers). Every framework above — Megatron, DeepSpeed, FSDP — calls NCCL under the hood.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Others</h3><span class="tag">Ecosystem</span></div>
+<div class="card-body">
+<p><strong>Ray Train / Ray</strong> (Anyscale) — Distributed computing framework. Cluster management, fault tolerance, job scheduling. The "Kubernetes of ML workloads." Founded by UC Berkeley creators of Ray.</p>
+<p><strong>ColossalAI</strong> — Open-source distributed training. Various parallelism strategies. <strong>Alpa</strong> — Auto-parallelization research system (write single-device code, Alpa distributes it).</p>
+</div>
+</div>
+</div>
+
+<div class="concept green">
+<strong>Why distributed training is hard:</strong> 10,000 GPUs training for 30 days = 7.2 million GPU-hours. If any single GPU fails (hardware error, memory corruption, network hiccup), the training run can produce corrupt gradients that silently degrade the model. Checkpointing (saving model state periodically) lets you resume, but losing even a few hours of training costs hundreds of thousands of dollars. Fault tolerance engineering is as important as the ML itself.
+</div>
+</section>
+
+<!-- SW4: DATA -->
+<section class="section" id="sw4">
+<div class="section-header">
+<div class="section-number">SW Layer 04 · Data Pipeline</div>
+<h2 class="accent-emerald">Garbage In, Garbage Out</h2>
+<p class="section-desc">The most underappreciated layer. Training data quality determines model quality more than architecture or compute. The "data recipe" — what goes in, in what proportions — is one of the most closely guarded secrets at frontier labs.</p>
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>Data Sourcing</h4><p><strong>Common Crawl</strong> — massive web scrape, billions of pages. <strong>The Pile</strong> (EleutherAI) — curated 800GB dataset. <strong>FineWeb</strong> (HF) — 15T token cleaned web dataset. <strong>StarCoder data</strong> — code from GitHub. <strong>RedPajama</strong> — open reproduction of LLaMA training data. Plus licensed data: books, academic papers, news, proprietary datasets.</p></div>
+<div class="chain-step"><h4>Cleaning & Deduplication</h4><p><strong>MinHash dedup</strong> — fuzzy deduplication removes near-identical documents. <strong>Quality filtering</strong> — perplexity scoring (use a small model to score text quality), classifier-based filtering, heuristic rules (min length, language detection). <strong>PII removal</strong> — strip emails, phone numbers, SSNs. <strong>Toxic content filtering</strong> — remove harmful content. Tools: DataTrove (HF), dolma (Allen AI).</p></div>
+<div class="chain-step"><h4>Tokenization</h4><p>Converting raw text into token IDs the model can process. <strong>BPE (Byte-Pair Encoding)</strong> — the standard algorithm. Iteratively merges the most frequent byte pairs into tokens. <strong>SentencePiece</strong> (Google) — language-agnostic tokenizer. <strong>tiktoken</strong> (OpenAI) — fast BPE. <strong>HF Tokenizers</strong> — Rust-based, fast. Vocabulary size typically 32K-128K tokens.</p></div>
+<div class="chain-step"><h4>Data Mixing</h4><p>Deciding proportions: 60% web text, 15% code, 10% books, 5% math, 5% multilingual, 5% other? These ratios dramatically affect model capabilities. More code → better reasoning. More math → better at quantitative tasks. This "recipe" is never published.</p></div>
+<div class="chain-step active"><h4>Data Loading</h4><p>Streaming tokenized data to GPUs during training. Must keep thousands of GPUs continuously fed. Memory-mapped files, prefetching, shuffling without loading entire dataset into RAM. Tools: HF Datasets (Apache Arrow backend), MosaicML Streaming, WebDataset.</p></div>
+</div>
+
+<div class="concept emerald">
+<strong>The data moat:</strong> Architecture is largely public (transformers with known tricks). Compute can be bought. But the specific data mixture, cleaning pipeline, and curation decisions that produced GPT-4 or Claude — that knowledge is proprietary and represents years of iteration. This is why Allen AI's OLMo (which released training data + code) is so valuable for the research community.
+</div>
+</section>
+
+<!-- SW5: ARCHITECTURE -->
+<section class="section" id="sw5">
+<div class="section-header">
+<div class="section-number">SW Layer 05 · Model Architecture</div>
+<h2 class="accent-blue">The Neural Network Design</h2>
+<p class="section-desc">The actual structure of AI models. The Transformer (2017) is the foundation — everything since has been refinements to attention, normalization, activations, and scaling strategies.</p>
+</div>
+
+<div class="concept blue">
+<strong>The Transformer in one sentence:</strong> A stack of identical layers, each containing a self-attention mechanism (lets every token look at every other token) followed by a feedforward network (processes each token independently), connected by residual connections (skip connections that make deep networks trainable) and normalization.
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Attention Variants</h3><span class="tag">Core Innovation</span></div>
+<div class="card-body">
+<p><strong>Multi-Head Attention (MHA)</strong> — Original. Separate Q, K, V projections per head. N heads = N separate attention patterns. Memory-heavy because each head has its own KV-cache.</p>
+<p><strong>Multi-Query Attention (MQA)</strong> — All heads share one K and V projection. Drastically reduces KV-cache size. Used by Falcon, PaLM.</p>
+<p><strong>Grouped-Query Attention (GQA)</strong> — Compromise: groups of heads share KV projections. Used by Llama 2/3, Mistral. Best balance of quality and memory efficiency.</p>
+<p><strong>Multi-head Latent Attention (MLA)</strong> — DeepSeek's innovation. Compresses KV into a low-rank latent space. Reduces KV-cache by 93.3%. Published because DeepSeek open-sourced the architecture code.</p>
+<p><strong>Sliding Window Attention</strong> — Each token only attends to a local window (e.g., 4096 tokens) instead of the full sequence. Used by Mistral. Reduces compute from O(n²) to O(n×w).</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Key Components</h3><span class="tag">Building Blocks</span></div>
+<div class="card-body">
+<p><strong>RoPE</strong> (Rotary Position Embedding) — Encodes position information by rotating Q and K vectors. Extrapolates to longer sequences than seen in training. Used by nearly all modern LLMs.</p>
+<p><strong>RMSNorm</strong> — Simpler, faster alternative to LayerNorm. Normalizes by root-mean-square only (no mean subtraction). Used by Llama, Mistral.</p>
+<p><strong>SwiGLU</strong> — Activation function in the MLP block. Gated Linear Unit with Swish activation. Better than ReLU/GELU. Used by Llama, PaLM, Mistral.</p>
+<p><strong>KV-Cache</strong> — During generation, stores computed Key and Value tensors so they aren't recomputed for each new token. Size grows linearly with sequence length. Managing this cache is the central challenge of inference.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Scaling Strategies</h3><span class="tag">More with Less</span></div>
+<div class="card-body">
+<p><strong>Mixture of Experts (MoE)</strong> — Only a subset of parameters activate per token. A "router" network picks which 2 of 8 expert FFN blocks to use. Mixtral 8x7B has 47B total params but only 13B active per token. DeepSeek V3 uses 256 fine-grained experts. More efficient at scale.</p>
+<p><strong>Dense vs. Sparse</strong> — Dense models (Llama, Claude) activate all parameters for every token. MoE models are sparse. Dense is simpler, sparse is more compute-efficient at large scale.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Beyond Transformers</h3><span class="tag">Emerging</span></div>
+<div class="card-body">
+<p><strong>Mamba / State Space Models (SSMs)</strong> — Alternative to attention. Processes sequences with recurrent-like dynamics but parallelizable during training. Linear scaling with sequence length (vs. quadratic for attention). Jamba (AI21) combines Mamba + Transformer layers.</p>
+<p><strong>RWKV</strong> — "RNN with Transformer performance." Linear attention alternative. Active open-source community.</p>
+<p><strong>Diffusion Transformers (DiT)</strong> — For image/video generation. Combines transformer architecture with diffusion process. Used by Sora, Stable Diffusion 3.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW6: ALIGNMENT -->
+<section class="section" id="sw6">
+<div class="section-header">
+<div class="section-number">SW Layer 06 · Fine-Tuning & Alignment</div>
+<h2 class="accent-purple">From Autocomplete to Assistant</h2>
+<p class="section-desc">A pre-trained base model is just a next-token predictor. Alignment transforms it into a helpful, honest, and harmless assistant. This layer is where raw capability meets human values.</p>
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>Pre-training</h4><p>Next-token prediction on trillions of tokens. Model learns language, knowledge, reasoning. Output: a base model that completes text but doesn't follow instructions.</p></div>
+<div class="chain-step"><h4>Supervised Fine-Tuning (SFT)</h4><p>Train on curated (instruction, response) pairs written by humans. "When a user asks X, respond with Y." Thousands to millions of examples. Model learns the chat format and instruction-following behavior.</p></div>
+<div class="chain-step"><h4>Preference Optimization</h4><p>Humans rank model outputs (response A is better than response B). Used to further refine the model beyond what SFT achieves — teaching nuance, tone, safety.</p></div>
+<div class="chain-step active"><h4>Safety & Red-Teaming</h4><p>Adversarial testing to find failure modes. Constitutional AI (Anthropic): model self-critiques against principles. RLHF safety training. Refusal training for harmful requests.</p></div>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Alignment Methods</h3><span class="tag">Core Techniques</span></div>
+<div class="card-body">
+<p><strong>RLHF</strong> (Reinforcement Learning from Human Feedback) — Train a reward model on human preferences → use PPO (Proximal Policy Optimization) to optimize the base model against the reward model. Original technique (OpenAI). Complex: requires training a separate reward model and careful hyperparameter tuning.</p>
+<p><strong>DPO</strong> (Direct Preference Optimization) — Skip the reward model entirely. Directly optimize on preference pairs using a clever loss function. Simpler, more stable, gaining rapid adoption. Used by many labs as the default.</p>
+<p><strong>Constitutional AI</strong> (Anthropic) — Model self-critiques against a set of written principles ("be helpful, be honest, avoid harm"). RLAIF (RL from AI Feedback) variant. Less dependent on human labelers.</p>
+<p><strong>ORPO / SimPO / KTO</strong> — Newer alignment methods that simplify or improve upon DPO. Active research area. KTO (Kahneman-Tversky Optimization) works with binary feedback (good/bad) instead of preference pairs.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Parameter-Efficient Fine-Tuning</h3><span class="tag">Practical</span></div>
+<div class="card-body">
+<p><strong>LoRA</strong> (Low-Rank Adaptation) — Freeze all original parameters. Add small trainable matrices (rank 8-64) to each layer. Train only these adapters (~0.1% of total params). Fine-tune a 70B model on a single GPU.</p>
+<p><strong>QLoRA</strong> — Quantize base model to 4-bit + train LoRA adapters in FP16 on top. Even more memory-efficient. A 70B model fits in ~35GB.</p>
+<p><strong>Tools:</strong> HF PEFT library, Axolotl (easy fine-tuning wrapper), Unsloth (2x faster LoRA training via kernel optimization), LitGPT, HF TRL (Transformer Reinforcement Learning for RLHF/DPO).</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW7: FORMATS -->
+<section class="section" id="sw7">
+<div class="section-header">
+<div class="section-number">SW Layer 07 · Model Formats & Distribution</div>
+<h2 class="accent-purple">Shipping Intelligence</h2>
+<p class="section-desc">How trained model weights are stored, shared, and loaded. Hugging Face Hub is the GitHub of ML — the universal distribution platform that 300K+ models flow through.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Weight Formats</h3><span class="tag">Storage</span></div>
+<div class="card-body">
+<p><strong>Safetensors</strong> (HF) — Modern standard. Safe (no arbitrary code execution risk), fast loading (memory-mapped), efficient. Replaced PyTorch .bin as the default.</p>
+<p><strong>GGUF</strong> (llama.cpp) — Optimized for CPU/edge inference. Contains model weights AND metadata (tokenizer, architecture config) in one file. Supports quantization levels: Q4_K_M, Q5_K_S, Q8_0, etc. What Ollama uses.</p>
+<p><strong>PyTorch .bin/.pt</strong> — Legacy. Uses Python pickle (security risk — can execute arbitrary code on load). Being phased out.</p>
+<p><strong>ONNX</strong> — Cross-platform interchange format. Convert once, run on any ONNX Runtime backend. Good for portability.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Hugging Face Hub</h3><span class="tag">Distribution</span></div>
+<div class="card-body">
+<p><strong>The GitHub of ML.</strong> 300K+ models hosted. Where every major model company publishes. A model repo contains: weights (safetensors shards), config.json (architecture hyperparameters), tokenizer files, and sometimes architecture code (for trust_remote_code models).</p>
+<p>Also hosts: datasets (80K+), Spaces (demo apps), Transformers library (reference code for all architectures), and Inference Endpoints (hosted serving).</p>
+<div class="data-row"><span class="label">Models hosted</span><span class="value">300,000+</span></div>
+<div class="data-row"><span class="label">Datasets</span><span class="value">80,000+</span></div>
+<div class="data-row"><span class="label">Downloads/month</span><span class="value">Billions</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>What "Open-Source" Actually Means</h3><span class="tag">Nuance</span></div>
+<div class="card-body">
+<p><strong>Open-weight:</strong> Weights + architecture code + tokenizer released. You can run and fine-tune. You CANNOT reproduce training (no training code or data). Most "open" models: Llama, Mistral, Gemma, Qwen.</p>
+<p><strong>Truly open-source:</strong> Everything released: weights + architecture + training code + training data. Can fully reproduce. Rare: Allen AI OLMo, EleutherAI models.</p>
+<p><strong>Architecture code:</strong> Almost always published (you need it to load the weights). Model company contributes it to HF Transformers, or bundles it in the model repo (trust_remote_code).</p>
+<p><strong>Training code:</strong> Almost never published. This is the competitive advantage — the data recipe, training recipe, and alignment process.</p>
+</div>
+</div>
+</div>
+
+<div class="flow"><span>Model company trains</span><span class="arrow">→</span><span>Saves as safetensors</span><span class="arrow">→</span><span>Uploads to HF Hub</span><span class="arrow">→</span><span>Architecture code in HF Transformers</span><span class="arrow">→</span><span>Community downloads + deploys</span></div>
+</section>
+
+<!-- SW8: INFERENCE OPTIMIZATION -->
+<section class="section" id="sw8">
+<div class="section-header">
+<div class="section-number">SW Layer 08 · Inference Engines</div>
+<h2 class="accent-rose">Same Math, 15x Faster</h2>
+<p class="section-desc">Taking a trained model and making inference fast, cheap, and scalable. These engines reimplement the forward pass with hardware-aware optimizations. Same mathematical output, radically different GPU execution.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>vLLM · UC Berkeley</h3><span class="tag">Gold Standard</span></div>
+<div class="card-body">
+<p>The most widely used open-source LLM serving engine. Key innovations: <strong>PagedAttention</strong> (virtual memory for KV-cache), <strong>continuous batching</strong> (iteration-level request scheduling), Flash Attention integration, prefix caching (share KV-cache across requests with same system prompt). OpenAI-compatible API out of the box.</p>
+<div class="data-row"><span class="label">License</span><span class="value">Apache 2.0</span></div>
+<div class="data-row"><span class="label">Launch command</span><span class="value">python -m vllm.serve [model]</span></div>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>TGI · Hugging Face</h3><span class="tag">Rust-based</span></div>
+<div class="card-body"><p>Text Generation Inference. Written in Rust for performance. Continuous batching, Flash Attention, quantization, streaming. Distributed as Docker container. Default serving backend for HF Inference Endpoints.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>TensorRT-LLM · NVIDIA</h3><span class="tag">Fastest</span></div>
+<div class="card-body"><p>Compiles model into maximally optimized CUDA kernels for specific GPU. Requires explicit compilation step (slower to set up) but highest raw throughput on NVIDIA hardware. Used with Triton Inference Server for the API layer. NVIDIA-only.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>SGLang · UC Berkeley</h3><span class="tag">Rising</span></div>
+<div class="card-body"><p>Structured Generation Language. Faster than vLLM for complex generation patterns (JSON output, constrained decoding, multi-turn). RadixAttention for efficient prefix sharing. Growing rapidly.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Local / Edge Inference</h3><span class="tag">On-device</span></div>
+<div class="card-body">
+<p><strong>llama.cpp</strong> — C/C++ inference engine. Runs quantized models on CPU, Apple Metal, NVIDIA CUDA, Vulkan. GGUF format. The engine behind local AI.</p>
+<p><strong>Ollama</strong> — User-friendly wrapper around llama.cpp. One command: <code>ollama run mistral</code>. Local API at localhost:11434.</p>
+<p><strong>MLX</strong> (Apple) — Native Apple Silicon inference. Unified memory advantage.</p>
+<p><strong>ExecuTorch</strong> (Meta) — On-device inference for mobile (iOS/Android).</p>
+</div>
+</div>
+</div>
+
+<div class="concept rose">
+<strong>What vLLM actually changes vs. HF:</strong> HF materializes full N×N attention matrix in HBM → vLLM uses Flash Attention (tiles in SRAM). HF pads KV-cache to longest sequence → vLLM uses PagedAttention (no waste). HF batches statically → vLLM batches continuously at iteration level. HF runs separate kernels for each op → vLLM fuses RMSNorm+linear+activation into single kernel. Result: 5-15x more throughput, same mathematical output.
+</div>
+</section>
+
+<!-- SW9: SERVING INFRASTRUCTURE -->
+<section class="section" id="sw9">
+<div class="section-header">
+<div class="section-number">SW Layer 09 · Serving Infrastructure</div>
+<h2 class="accent-rose">From GPU Process to Scalable API</h2>
+<p class="section-desc">The orchestration layer that turns a model process into a production service handling thousands of concurrent requests with load balancing, autoscaling, monitoring, and fault tolerance.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Production Stack</h3><span class="tag">Components</span></div>
+<div class="card-body">
+<p><strong>API Gateway:</strong> Authentication, rate limiting, request logging. Kong, AWS API Gateway, Envoy.</p>
+<p><strong>Load Balancer:</strong> Distribute requests across model replicas. NGINX, Envoy, cloud-native ALB/NLB.</p>
+<p><strong>Container Orchestration:</strong> Kubernetes with GPU scheduling (NVIDIA device plugin). CoreWeave is K8s-native. Every production ML system runs on K8s.</p>
+<p><strong>Autoscaling:</strong> Scale GPU instances on queue depth / latency metrics. Kubernetes HPA with custom GPU-aware metrics. KEDA for event-driven scaling.</p>
+<p><strong>Streaming:</strong> Server-Sent Events (SSE) for token-by-token delivery. Users see text appear in real-time instead of waiting for full generation.</p>
+<p><strong>Billing:</strong> Track tokens per user, per model. Usage-based pricing. Metering at the API gateway layer.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Model Serving Frameworks</h3><span class="tag">Tools</span></div>
+<div class="card-body">
+<p><strong>Triton Inference Server</strong> (NVIDIA) — Multi-framework model serving. Model loading, dynamic batching, health checks. Production-grade. Used with TensorRT-LLM.</p>
+<p><strong>KServe</strong> — Kubernetes-native model serving. Standardized inference protocol. Serverless inference on K8s.</p>
+<p><strong>BentoML</strong> — Package ML models as production services. Nice developer experience, Docker-based.</p>
+<p><strong>Ray Serve</strong> (Anyscale) — Model serving built on Ray. Easy multi-model composition and GPU scaling.</p>
+<p><strong>LitServe</strong> (Lightning AI) — Lightweight serving framework. Minimal boilerplate.</p>
+</div>
+</div>
+</div>
+
+<div class="flow"><span>User request</span><span class="arrow">→</span><span>API Gateway (auth)</span><span class="arrow">→</span><span>Load Balancer</span><span class="arrow">→</span><span>vLLM on GPU node</span><span class="arrow">→</span><span>Tokens stream back</span><span class="arrow">→</span><span>Monitoring + billing</span></div>
+</section>
+
+<!-- SW10: ORCHESTRATION -->
+<section class="section" id="sw10">
+<div class="section-header">
+<div class="section-number">SW Layer 10 · Application Frameworks</div>
+<h2 class="accent-indigo">Building AI Products</h2>
+<p class="section-desc">The middleware developers use to build AI applications. These frameworks handle the complexity of chaining LLM calls with data retrieval, tool use, memory, and multi-step reasoning.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>LangChain / LangGraph</h3><span class="tag">Most Popular</span></div>
+<div class="card-body">
+<p>The most widely used LLM orchestration framework. Chains together: prompt templates → LLM calls → output parsers → tools → memory. <strong>LangGraph</strong> extends it with stateful, multi-step agent workflows (cycles, branching, human-in-the-loop). <strong>LangSmith</strong> provides tracing and observability. Controversial in the community — some find it over-abstracted.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>LlamaIndex</h3><span class="tag">RAG-focused</span></div>
+<div class="card-body"><p>Specialized for RAG (Retrieval-Augmented Generation). Indexes your data, chunks it, embeds it, retrieves relevant context, augments LLM prompts. Strongest for document Q&A, knowledge bases, structured data queries. Has its own agent framework too.</p></div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Agent Frameworks</h3><span class="tag">Multi-Agent</span></div>
+<div class="card-body">
+<p><strong>CrewAI</strong> — Define multiple AI agents with different roles that collaborate. "Researcher" agent finds info, "Writer" agent drafts content, "Editor" agent reviews.</p>
+<p><strong>AutoGen</strong> (Microsoft) — Multi-agent conversation framework. Agents discuss and iterate. Good for code generation workflows.</p>
+<p><strong>Anthropic tool use / OpenAI function calling</strong> — Built-in framework for letting models call external tools (APIs, databases, code execution). The foundation multi-agent systems are built on.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Web & SDK Frameworks</h3><span class="tag">Developer UX</span></div>
+<div class="card-body">
+<p><strong>Vercel AI SDK</strong> — Building AI-powered web apps. Streaming, tool calling, multi-provider support. Dominant in Next.js/React ecosystem.</p>
+<p><strong>Semantic Kernel</strong> (Microsoft) — Enterprise AI SDK. Deep Azure integration. C# and Python.</p>
+<p><strong>Anthropic SDK / OpenAI SDK</strong> — Official client libraries. Python, TypeScript, Java. The OpenAI-compatible API format has become the de facto standard — most providers expose the same interface.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW11: RAG -->
+<section class="section" id="sw11">
+<div class="section-header">
+<div class="section-number">SW Layer 11 · RAG & Knowledge</div>
+<h2 class="accent-indigo">Connecting AI to Your Data</h2>
+<p class="section-desc">LLMs have a knowledge cutoff and can't access your private data. RAG (Retrieval-Augmented Generation) bridges this gap by finding relevant documents and injecting them into the prompt as context.</p>
+</div>
+
+<div class="chain">
+<div class="chain-step active"><h4>Document Ingestion</h4><p>Parse PDFs, web pages, databases, Slack messages, emails. Tools: Unstructured, LangChain loaders, LlamaIndex connectors. Handle tables, images, code blocks.</p></div>
+<div class="chain-step"><h4>Chunking</h4><p>Split documents into pieces small enough to embed. Strategies: fixed-size (simple), recursive (respects headers/paragraphs), semantic (splits at topic boundaries), agentic (LLM decides where to split). Chunk size matters enormously for retrieval quality.</p></div>
+<div class="chain-step"><h4>Embedding</h4><p>Convert text chunks into dense vectors (arrays of 768-3072 numbers) that capture semantic meaning. Models: OpenAI text-embedding-3, Cohere Embed v3, open-source BGE, E5, GTE, Nomic. Similar meanings → nearby vectors in embedding space.</p></div>
+<div class="chain-step"><h4>Vector Storage</h4><p>Store embeddings in a vector database for fast similarity search. Approximate Nearest Neighbor (ANN) algorithms: HNSW, IVF.</p></div>
+<div class="chain-step active"><h4>Retrieval + Generation</h4><p>User asks question → embed the question → find most similar chunks → inject chunks into LLM prompt as context → LLM generates answer grounded in your data.</p></div>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Vector Databases</h3><span class="tag">Storage Layer</span></div>
+<div class="card-body">
+<p><strong>Pinecone</strong> — Managed, most popular. Serverless. No infrastructure to manage.</p>
+<p><strong>Weaviate</strong> — Open-source. Hybrid search (vector + keyword). GraphQL API.</p>
+<p><strong>Qdrant</strong> — Rust-based, open-source. Fast. Good filtering support. You used this in VibeCLI.</p>
+<p><strong>Chroma</strong> — Lightweight, embedded. Great for prototyping. Python-native.</p>
+<p><strong>Milvus</strong> — Enterprise-grade, distributed. Handles billions of vectors.</p>
+<p><strong>pgvector</strong> — PostgreSQL extension. The "just use Postgres" approach gaining traction. Consolidation trend: general-purpose DBs absorbing vector search rather than needing a separate database.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Advanced RAG Techniques</h3><span class="tag">Beyond Basic</span></div>
+<div class="card-body">
+<p><strong>Reranking:</strong> After initial vector retrieval (top 20), a cross-encoder re-scores for higher precision (top 5). Cohere Rerank, bge-reranker. Major quality improvement.</p>
+<p><strong>Hybrid search:</strong> Combine dense vector search (semantic) with sparse keyword search (BM25). Captures both semantic similarity and exact term matches.</p>
+<p><strong>HyDE:</strong> Hypothetical Document Embeddings. LLM generates a hypothetical answer first, embed that, search with it. Improves retrieval for abstract questions.</p>
+<p><strong>Agentic RAG:</strong> LLM decides what to search, evaluates results, searches again if insufficient. Multi-step retrieval with reasoning.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW12: EVALS -->
+<section class="section" id="sw12">
+<div class="section-header">
+<div class="section-number">SW Layer 12 · Evaluation & Benchmarks</div>
+<h2 class="accent-pink">Measuring Intelligence</h2>
+<p class="section-desc">How do you know if a model is actually good? Evaluation is one of the hardest unsolved problems in AI. Benchmarks saturate quickly, and the gap between "scores well on tests" and "useful in production" is wide.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Public Benchmarks</h3><span class="tag">Leaderboards</span></div>
+<div class="card-body">
+<p><strong>LMSYS Chatbot Arena</strong> — Crowdsourced ELO rankings. Humans compare two anonymous model responses. The most trusted public leaderboard because it reflects real user preferences, not synthetic benchmarks.</p>
+<p><strong>MMLU</strong> — 57 subjects from humanities to STEM. Tests knowledge breadth. Saturating (top models score 90%+).</p>
+<p><strong>HumanEval / MBPP</strong> — Code generation benchmarks. Write functions from docstrings.</p>
+<p><strong>GSM8K / MATH</strong> — Math reasoning at grade-school and competition levels.</p>
+<p><strong>GPQA</strong> — Graduate-level science questions written by domain experts. Hard enough that PhD students struggle.</p>
+<p><strong>ARC</strong> — Abstract reasoning. Pattern recognition tasks. Tests reasoning beyond pattern matching.</p>
+<p><strong>SWE-bench</strong> — Real software engineering tasks from GitHub issues. Tests end-to-end coding ability.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Evaluation Frameworks</h3><span class="tag">Tools</span></div>
+<div class="card-body">
+<p><strong>LM Evaluation Harness</strong> (EleutherAI) — Open-source. Runs hundreds of benchmarks in standardized way. The most widely used eval framework.</p>
+<p><strong>HELM</strong> (Stanford) — Holistic Evaluation of Language Models. Multi-dimensional assessment.</p>
+<p><strong>Inspect</strong> (Anthropic) — Anthropic's evaluation framework for AI safety and capabilities.</p>
+<p><strong>LLM-as-judge</strong> — Using a strong model (GPT-4, Claude) to evaluate weaker model outputs. Scales better than human eval but inherits judge model biases.</p>
+<p><strong>Braintrust / Patronus</strong> — Enterprise eval platforms. Custom evals, A/B testing, regression detection.</p>
+</div>
+</div>
+</div>
+
+<div class="concept pink">
+<strong>The eval problem:</strong> Benchmarks saturate (top models all score 90%+ on MMLU). Models can be trained to game specific benchmarks. Real-world usefulness doesn't correlate perfectly with benchmark scores. This is why every production deployment needs <strong>custom evals</strong> specific to the use case — domain-specific test sets that measure what actually matters for your application.
+</div>
+</section>
+
+<!-- SW13: MLOPS -->
+<section class="section" id="sw13">
+<div class="section-header">
+<div class="section-number">SW Layer 13 · Observability & MLOps</div>
+<h2 class="accent-pink">Watching the Machine Think</h2>
+<p class="section-desc">Monitoring AI systems in production — tracking cost, latency, quality, and failures. Without observability, you're flying blind.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Experiment Tracking & Training</h3><span class="tag">Research</span></div>
+<div class="card-body">
+<p><strong>Weights & Biases (W&B)</strong> — The standard for experiment tracking. Log metrics, hyperparameters, model artifacts. Visualize training curves. Compare runs. Now owned by CoreWeave. Used by most AI labs.</p>
+<p><strong>MLflow</strong> (Databricks) — Open-source ML lifecycle. Experiment tracking, model registry, deployment. More enterprise-oriented.</p>
+<p><strong>Neptune.ai</strong> — Experiment tracking with strong collaboration features.</p>
+<p><strong>ClearML</strong> — Open-source MLOps platform. Training orchestration + experiment tracking.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>LLM-Specific Observability</h3><span class="tag">Production</span></div>
+<div class="card-body">
+<p><strong>Langfuse</strong> — Open-source LLM observability. Traces every LLM call: input, output, latency, tokens, cost. Prompt versioning and evaluation scoring.</p>
+<p><strong>Helicone</strong> — LLM proxy that logs all API calls. One-line integration. Cost tracking, latency monitoring, request caching.</p>
+<p><strong>Arize / Phoenix</strong> — ML observability focused on embeddings drift, data quality, production monitoring.</p>
+<p><strong>Datadog LLM Observability</strong> — Enterprise APM integrated with LLM tracing.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Prompt Engineering & Management</h3><span class="tag">Iteration</span></div>
+<div class="card-body">
+<p><strong>Humanloop</strong> — Prompt management, versioning, A/B testing, evaluation. Enterprise-grade prompt ops.</p>
+<p><strong>PromptLayer</strong> — Log and search prompt history. Version control for prompts.</p>
+<p><strong>Braintrust</strong> — Eval + prompt management. Test prompts against eval suites before deploying.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW14: SAFETY -->
+<section class="section" id="sw14">
+<div class="section-header">
+<div class="section-number">SW Layer 14 · Safety & Guardrails</div>
+<h2 class="accent-orange">Keeping AI in Bounds</h2>
+<p class="section-desc">Preventing harmful outputs, enforcing policies, and ensuring responsible AI deployment. Safety operates at both the model level (training-time alignment) and the application level (runtime guardrails).</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Training-Time Safety</h3><span class="tag">Model Level</span></div>
+<div class="card-body">
+<p><strong>Constitutional AI</strong> (Anthropic) — Model self-critiques against written principles. Reduces dependence on human labelers for safety training.</p>
+<p><strong>RLHF safety training</strong> — Human labelers specifically identify and penalize harmful outputs during the RLHF phase. Refusal training for dangerous requests.</p>
+<p><strong>Red-teaming</strong> — Adversarial testing by humans and AI to find failure modes before deployment. Both internal teams and external contractors.</p>
+<p><strong>Llama Guard</strong> (Meta) — A separate classification model specifically trained to detect unsafe inputs and outputs. Can be used as a pre/post filter.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Runtime Guardrails</h3><span class="tag">App Level</span></div>
+<div class="card-body">
+<p><strong>Guardrails AI</strong> — Open-source framework. Define validators: check for PII, toxicity, format compliance, factual grounding, regex patterns. Runs before input reaches the model and after output is generated.</p>
+<p><strong>NeMo Guardrails</strong> (NVIDIA) — Programmable rails. Colang language for defining conversation flows and safety boundaries.</p>
+<p><strong>OpenAI Moderation API</strong> — Hosted content classification. Detects hate, self-harm, violence, sexual content.</p>
+<p><strong>Azure AI Content Safety</strong> — Enterprise content filtering with severity levels.</p>
+<p><strong>Rebuff</strong> — Prompt injection detection. Prevents adversarial inputs from bypassing model instructions.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SW15: DEV UX -->
+<section class="section" id="sw15">
+<div class="section-header">
+<div class="section-number">SW Layer 15 · Developer & User Interfaces</div>
+<h2 class="accent-teal">Where Humans Meet AI</h2>
+<p class="section-desc">The final layer — how humans actually interact with AI systems. From chat interfaces to IDE integrations to CLI tools, this is where the entire stack delivers value.</p>
+</div>
+
+<div class="cards">
+<div class="card open">
+<div class="card-head"><h3>Chat Interfaces</h3><span class="tag">Consumer</span></div>
+<div class="card-body">
+<p><strong>Claude.ai</strong> (Anthropic) — Chat, artifacts, computer use, projects, MCP integrations. Pro/Team/Enterprise tiers.</p>
+<p><strong>ChatGPT</strong> (OpenAI) — The product that started the AI boom. GPTs (custom agents), plugins, image generation, voice mode.</p>
+<p><strong>Gemini</strong> (Google) — Deep integration with Google Workspace, Search, and Android.</p>
+<p><strong>Perplexity</strong> — AI-powered search engine. Answers with citations from web sources.</p>
+<p><strong>Poe</strong> (Quora) — Multi-model chat. Access Claude, GPT, Llama, Gemini from one interface.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>AI-Powered Coding</h3><span class="tag">Developer</span></div>
+<div class="card-body">
+<p><strong>Cursor</strong> — AI-native code editor (VS Code fork). Tab completion, inline chat, codebase-aware context. The breakout developer tool of 2024-2025.</p>
+<p><strong>GitHub Copilot</strong> — Original AI coding assistant. Inline suggestions, chat, workspace agent. Powered by OpenAI models.</p>
+<p><strong>Windsurf</strong> (Codeium) — AI IDE with "Cascade" agent for multi-file edits. Agentic coding flows.</p>
+<p><strong>Claude Code</strong> (Anthropic) — CLI tool for agentic coding. Terminal-native. Delegates entire coding tasks to Claude.</p>
+<p><strong>Aider</strong> — Open-source AI pair programming in terminal. Git-aware. Multi-model support.</p>
+<p><strong>Continue.dev</strong> — Open-source AI code assistant. Bring-your-own-model. IDE extension.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>APIs & Integration Standards</h3><span class="tag">Protocols</span></div>
+<div class="card-body">
+<p><strong>OpenAI-compatible REST API</strong> — The de facto standard format. <code>/v1/chat/completions</code> endpoint. Nearly every provider (Anthropic, Together, Fireworks, vLLM, Ollama) exposes this same interface. Switch providers by changing one URL.</p>
+<p><strong>MCP (Model Context Protocol)</strong> (Anthropic) — Open protocol for connecting AI models to external tools and data sources. Standardizes how models interact with APIs, databases, file systems. Growing ecosystem of MCP servers.</p>
+<p><strong>OpenAPI / Tool use / Function calling</strong> — Standards for letting models invoke external functions. Model outputs structured JSON describing which function to call with what arguments. The application executes it and feeds results back.</p>
+</div>
+</div>
+<div class="card">
+<div class="card-head"><h3>Enterprise AI Platforms</h3><span class="tag">B2B</span></div>
+<div class="card-body">
+<p><strong>AI-native apps:</strong> Harvey (legal), Glean (enterprise search), Jasper (marketing), Notion AI, Canva AI.</p>
+<p><strong>AI infrastructure for enterprises:</strong> Databricks (data + AI platform), Snowflake Cortex (AI in data warehouse), Palantir AIP (AI on enterprise data).</p>
+<p><strong>Automation:</strong> Zapier AI, Make.com — connecting AI to business workflows without code.</p>
+</div>
+</div>
+</div>
+
+<div class="concept teal">
+<strong>The full software chain in one request:</strong> You type in Claude.ai → request hits API gateway → routed to GPU cluster → vLLM loads tokens into KV-cache via PagedAttention → Flash Attention computes Q×K^T×V in SRAM tiles → fused RMSNorm+MLP kernels process through all layers → each layer's residual connections and GQA attention (written in PyTorch, trained with JAX on TPUs, served via optimized CUDA) → tokens stream back via SSE → you see text appear. All of this in under a second. All of this built on CUDA, compiled by XLA, trained with DeepSpeed, aligned with DPO, monitored by W&B, protected by guardrails, and served by Kubernetes.
+</div>
+</section>
+</div><!-- end swStack -->
 
 <!-- FOOTER -->
 <footer class="footer">
-<p>AI Landscape · March 2026 Edition<br>Built from research across 100+ sources · Data accurate as of March 17, 2026<br>Made for understanding the entire AI compute supply chain</p>
+<p>AI Landscape · March 2026 Edition<br>Built from research across 100+ sources · Data accurate as of March 17, 2026<br>Made for understanding the entire AI compute supply chain<br><br>Hardware Stack: 18 layers from sand to end user<br>Software Stack: 16 layers from CUDA to chat interface<br>Combined: the complete map of AI infrastructure</p>
 </footer>
 
 <script>
-// Card toggle
-// Inject chevrons into all card-heads
+// Inject chevrons into card-heads that don't already have one
 const chevronSVG='<span class="chevron"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span>';
 document.querySelectorAll('.card-head').forEach(h=>{
-h.insertAdjacentHTML('beforeend',chevronSVG);
+if(!h.querySelector('.chevron')) h.insertAdjacentHTML('beforeend',chevronSVG);
 });
 
 // Card toggle
 document.querySelectorAll('.card-head').forEach(h=>{
-h.addEventListener('click',()=>{
-const card=h.parentElement;
-const wasOpen=card.classList.contains('open');
-card.classList.toggle('open');
-})
+h.addEventListener('click',()=>h.parentElement.classList.toggle('open'));
 });
 
-// Nav scroll + active state
-const nav=document.getElementById('nav');
-const navBtns=document.querySelectorAll('.nav-btn');
-const sections=document.querySelectorAll('.section[id]');
+// Stack toggle
+const hwStack=document.getElementById('hwStack');
+const swStack=document.getElementById('swStack');
+const navHw=document.getElementById('navHw');
+const navSw=document.getElementById('navSw');
+const toggleBtns=document.querySelectorAll('#stackToggle button');
+let currentStack='hw';
 
-navBtns.forEach(btn=>{
+function switchStack(stack){
+if(stack===currentStack) return;
+currentStack=stack;
+toggleBtns.forEach(b=>b.classList.toggle('active',b.dataset.stack===stack));
+if(stack==='hw'){
+hwStack.classList.add('visible');swStack.classList.remove('visible');
+navHw.style.display='';navSw.style.display='none';
+}else{
+swStack.classList.add('visible');hwStack.classList.remove('visible');
+navSw.style.display='';navHw.style.display='none';
+}
+// Reset scroll and re-init animations for newly visible sections
+window.scrollTo({top:0,behavior:'instant'});
+const container=stack==='hw'?hwStack:swStack;
+container.querySelectorAll('.section').forEach(s=>{
+s.style.opacity='0';s.style.transform='translateY(20px)';
+s.style.transition='opacity .6s var(--ease), transform .6s var(--ease)';
+animObs.observe(s);
+});
+// Trigger immediate check
+setTimeout(()=>window.dispatchEvent(new Event('scroll')),50);
+}
+
+toggleBtns.forEach(b=>b.addEventListener('click',()=>switchStack(b.dataset.stack)));
+
+// Nav scroll
+document.querySelectorAll('.nav-btn').forEach(btn=>{
 btn.addEventListener('click',()=>{
 const target=document.getElementById(btn.dataset.target);
 if(target){
@@ -835,11 +1536,13 @@ window.scrollTo({top:y,behavior:'smooth'});
 });
 });
 
+// Nav active state on scroll
 const observer=new IntersectionObserver(entries=>{
 entries.forEach(e=>{
 if(e.isIntersecting){
 const id=e.target.id;
-navBtns.forEach(b=>{
+const activeNav=currentStack==='hw'?navHw:navSw;
+activeNav.querySelectorAll('.nav-btn').forEach(b=>{
 b.classList.toggle('active',b.dataset.target===id);
 if(b.dataset.target===id){
 b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
@@ -849,21 +1552,20 @@ b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
 });
 },{rootMargin:'-30% 0px -60% 0px',threshold:0});
 
-sections.forEach(s=>observer.observe(s));
+document.querySelectorAll('.section[id]').forEach(s=>observer.observe(s));
 
 // Animate sections on scroll
 const animObs=new IntersectionObserver(entries=>{
 entries.forEach(e=>{
 if(e.isIntersecting){
-e.target.style.opacity='1';
-e.target.style.transform='translateY(0)';
+e.target.style.opacity='1';e.target.style.transform='translateY(0)';
 }
 });
 },{rootMargin:'0px 0px -10% 0px',threshold:0.05});
 
-document.querySelectorAll('.section').forEach(s=>{
-s.style.opacity='0';
-s.style.transform='translateY(20px)';
+// Only init animations for visible (hw) stack on load
+hwStack.querySelectorAll('.section').forEach(s=>{
+s.style.opacity='0';s.style.transform='translateY(20px)';
 s.style.transition='opacity .6s var(--ease), transform .6s var(--ease)';
 animObs.observe(s);
 });
